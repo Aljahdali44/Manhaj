@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المنهج التربوي الإسلامي الشامل</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@400;700&display=swap');
+
+:root {
+  /* ألوان هادئة على العين */
+  --bg:        #F7F5F0;
+  --bg2:       #EFECEA;
+  --white:     #FFFFFF;
+  --green:     #2E6B4F;
+  --green-lt:  #3D8A65;
+  --green-pale:#EAF3ED;
+  --gold:      #B07D2A;
+  --gold-pale: #FBF5E6;
+  --text:      #2A2A2A;
+  --text-lt:   #4A4A4A;
+  --border:    #D5CFC5;
+  --shadow:    rgba(0,0,0,.06);
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+
+body {
+  font-family: 'Cairo', 'Amiri', sans-serif;
+  font-size: 17px;
+  line-height: 1.95;
+  color: var(--text);
+  background: var(--bg);
+  direction: rtl;
+}
+
+/* ══ SCROLLBAR ══ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--green-lt); border-radius: 4px; }
+
+/* ══════════════════ HERO ══════════════════ */
+.hero {
+  background: linear-gradient(160deg, #1C4532 0%, #2E6B4F 60%, #3D8A65 100%);
+  text-align: center;
+  padding: 60px 20px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 70%, rgba(176,125,42,.12), transparent 55%);
+}
+.h-bs {
+  font-family: 'Amiri', serif;
+  font-size: 20px;
+  color: #E8C97A;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+  opacity: 0;
+  animation: fu .8s ease forwards .2s;
+}
+.h-t {
+  font-size: clamp(24px, 6vw, 42px);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.25;
+  margin-bottom: 10px;
+  opacity: 0;
+  animation: fu .8s ease forwards .4s;
+}
+.h-s {
+  font-size: clamp(16px, 4vw, 22px);
+  font-weight: 600;
+  color: #E8C97A;
+  margin-bottom: 22px;
+  opacity: 0;
+  animation: fu .8s ease forwards .55s;
+}
+.h-dv {
+  width: 80px; height: 2px;
+  background: linear-gradient(90deg, transparent, #E8C97A, transparent);
+  margin: 0 auto 20px;
+  opacity: 0;
+  animation: fu .7s ease forwards .65s;
+}
+.h-src {
+  font-size: 14px;
+  color: rgba(255,255,255,.65);
+  line-height: 2.3;
+  margin-bottom: 30px;
+  opacity: 0;
+  animation: fu .8s ease forwards .75s;
+}
+.btn-pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #B07D2A, #C89030);
+  color: #1a1a1a;
+  font-family: 'Cairo', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(176,125,42,.35);
+  transition: transform .25s, box-shadow .25s;
+  opacity: 0;
+  animation: fu .8s ease forwards .9s;
+}
+.btn-pdf:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(176,125,42,.45); }
+.btn-pdf svg { width: 18px; height: 18px; }
+
+/* ══════════════════ NAV ══════════════════ */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(46,107,79,.97);
+  backdrop-filter: blur(8px);
+  padding: 0 12px;
+  display: flex; align-items: center;
+  height: 50px;
+  border-bottom: 1px solid rgba(232,201,122,.15);
+}
+.nav-t { color: #E8C97A; font-size: 13px; font-weight: 700; white-space: nowrap; margin-left: 8px; }
+.nav-l { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.nav-l::-webkit-scrollbar { display: none; }
+.nl {
+  color: rgba(255,255,255,.7);
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 16px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all .2s;
+}
+.nl:hover { background: rgba(232,201,122,.2); color: #E8C97A; }
+
+/* ══════════════════ MAIN ══════════════════ */
+.main { max-width: 760px; margin: 0 auto; padding: 12px 14px 40px; }
+
+/* ══════════════════ CHAPTER ══════════════════ */
+.ch {
+  margin: 32px 0;
+  opacity: 0; transform: translateY(20px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+.ch.vis { opacity: 1; transform: translateY(0); }
+
+.ch-hd {
+  background: linear-gradient(135deg, #1C4532, #2E6B4F);
+  border-radius: 14px 14px 0 0;
+  padding: 20px 22px;
+  position: relative; overflow: hidden;
+}
+.ch-hd::after {
+  content: attr(data-n);
+  position: absolute; left: 12px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 60px; font-weight: 900;
+  color: rgba(255,255,255,.06); line-height: 1;
+}
+.ch-lb { color: #E8C97A; font-size: 11px; font-weight: 600; letter-spacing: 2px; margin-bottom: 5px; }
+.ch-ti { color: #fff; font-size: clamp(16px, 3.5vw, 20px); font-weight: 800; line-height: 1.35; }
+
+.ch-bd {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 14px 14px;
+  padding: 22px 20px;
+}
+
+/* ══════════════════ HEADINGS ══════════════════ */
+h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--green);
+  margin: 26px 0 12px;
+  padding-right: 12px;
+  border-right: 4px solid var(--gold);
+}
+h2:first-child { margin-top: 0; }
+
+h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1C4532;
+  margin: 18px 0 8px;
+  padding-right: 10px;
+  border-right: 3px solid rgba(176,125,42,.4);
+}
+
+/* ══════════════════ PARA ══════════════════ */
+p { font-size: 16px; line-height: 1.95; color: var(--text-lt); margin: 7px 0; }
+.lead { font-size: 17px; font-weight: 600; color: #1C4532; line-height: 1.9; margin-bottom: 16px; }
+
+/* ══════════════════ QUOTE ══════════════════ */
+.qt-box {
+  background: var(--gold-pale);
+  border-right: 5px solid var(--green);
+  border-radius: 0 10px 10px 0;
+  padding: 16px 18px 13px;
+  margin: 16px 0;
+  position: relative;
+}
+.qt-box::before {
+  content: '❝';
+  position: absolute; top: -6px; right: 14px;
+  font-size: 30px; color: rgba(46,107,79,.12); line-height: 1;
+}
+.qt-tx { font-family: 'Amiri', serif; font-size: 16px; color: #1C4532; line-height: 2.1; margin-bottom: 7px; }
+.qt-src { font-size: 13px; color: var(--gold); font-weight: 700; }
+.qt-sub { font-size: 12px; color: #888; margin-top: 3px; }
+
+/* ══════════════════ HADITH ══════════════════ */
+.hd-box {
+  background: var(--white);
+  border: 2px solid var(--green);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin: 16px 0;
+  position: relative;
+}
+.hd-box::before {
+  content: 'حديث شريف';
+  position: absolute; top: -11px; right: 14px;
+  background: var(--green); color: #fff;
+  font-size: 11px; font-weight: 700;
+  padding: 2px 10px; border-radius: 8px;
+}
+.hd-box .qt-tx { font-size: 16px; }
+
+/* ══════════════════ INFO BOX ══════════════════ */
+.ib {
+  background: var(--green-pale);
+  border: 1px solid #B8D8C5;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+.ib-t {
+  font-size: 15px; font-weight: 700;
+  color: var(--green);
+  margin-bottom: 7px;
+  display: flex; align-items: center; gap: 6px;
+}
+.ib-t::before { content: '✦'; color: var(--gold); }
+.ib p { font-size: 15px; color: var(--text-lt); margin: 0; line-height: 1.85; }
+
+/* ══════════════════ WARN BOX ══════════════════ */
+.wb {
+  background: #FFFAED;
+  border: 1px solid #E8D080;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+.wb-t {
+  font-size: 15px; font-weight: 700;
+  color: #7A5500;
+  margin-bottom: 7px;
+  display: flex; align-items: center; gap: 6px;
+}
+.wb-t::before { content: '⚠'; color: #B07D2A; }
+.wb p { font-size: 15px; color: #5a4a00; margin: 0; line-height: 1.85; }
+
+/* ══════════════════ SOURCE BOX ══════════════════ */
+.src-box {
+  background: #F3F0FA;
+  border: 1px solid #C8C0E0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  position: relative;
+}
+.src-box::before {
+  content: 'نص المصدر';
+  position: absolute; top: -10px; right: 14px;
+  background: #5B4A8A; color: #fff;
+  font-size: 11px; font-weight: 700;
+  padding: 2px 10px; border-radius: 8px;
+}
+.src-box p { font-size: 15px; color: #2D2050; line-height: 1.95; font-style: italic; }
+.src-lbl { font-size: 12px; color: #7A6AAA; margin-top: 7px; font-weight: 700; }
+
+/* ══════════════════ TABLE ══════════════════ */
+.tw { overflow-x: auto; margin: 14px 0; border-radius: 10px; box-shadow: 0 2px 8px var(--shadow); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 320px; }
+thead tr { background: var(--green); }
+thead th { color: #fff; padding: 10px 13px; text-align: right; font-weight: 700; font-size: 14px; }
+tbody tr:nth-child(even) { background: var(--green-pale); }
+tbody tr:nth-child(odd)  { background: var(--white); }
+tbody td { padding: 9px 13px; border-bottom: 1px solid #D8EAE0; line-height: 1.75; font-size: 15px; color: var(--text-lt); }
+td strong { color: #1C4532; }
+
+/* ══════════════════ LISTS ══════════════════ */
+ul { list-style: none; padding: 0; margin: 10px 0; }
+ul li {
+  padding: 6px 20px 6px 0;
+  position: relative;
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--text-lt);
+}
+ul li::before {
+  content: '◆';
+  position: absolute; right: 0; top: 9px;
+  color: var(--green-lt); font-size: 8px;
+}
+ul li strong { color: #1C4532; }
+ul li em { color: var(--green); font-style: normal; font-weight: 600; }
+
+ol { padding-right: 20px; margin: 10px 0; }
+ol li { padding: 5px 4px; font-size: 16px; line-height: 1.9; color: var(--text-lt); }
+ol li strong { color: #1C4532; }
+
+/* ══════════════════ GRID ══════════════════ */
+.g2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px; margin: 14px 0;
+}
+.gc {
+  background: var(--green-pale);
+  border: 1px solid #BAD8C6;
+  border-radius: 12px;
+  padding: 16px;
+  transition: transform .2s;
+}
+.gc:hover { transform: translateY(-2px); }
+.gc-n { font-size: 28px; font-weight: 900; color: rgba(46,107,79,.1); line-height: 1; margin-bottom: 5px; }
+.gc-t { font-size: 15px; font-weight: 700; color: var(--green); margin-bottom: 4px; }
+.gc-d { font-size: 14px; color: var(--text-lt); line-height: 1.7; }
+
+/* ══════════════════ STEPS ══════════════════ */
+.step { display: flex; gap: 13px; margin-bottom: 13px; align-items: flex-start; }
+.sn {
+  min-width: 30px; height: 30px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 13px;
+  flex-shrink: 0; margin-top: 3px;
+}
+.sb { flex: 1; font-size: 16px; color: var(--text-lt); line-height: 1.9; }
+.sb strong { color: #1C4532; }
+
+/* ══════════════════ COMPARE ══════════════════ */
+.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.cw { background: #FEF6F6; border: 1px solid #F0CCCC; border-radius: 10px; padding: 13px 15px; }
+.cr { background: var(--green-pale); border: 1px solid #B8D8C5; border-radius: 10px; padding: 13px 15px; }
+.cl { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.cw .cl { color: #C0392B; } .cr .cl { color: var(--green); }
+.ci { font-size: 14px; color: var(--text-lt); margin-bottom: 6px; padding-right: 16px; position: relative; line-height: 1.75; }
+.ci::before { position: absolute; right: 0; top: 0; }
+.cw .ci::before { content: '✗'; color: #E74C3C; }
+.cr .ci::before { content: '✓'; color: var(--green); }
+
+/* ══════════════════ TIMELINE ══════════════════ */
+.tl-item { display: flex; gap: 13px; margin-bottom: 15px; align-items: flex-start; }
+.tl-dot {
+  min-width: 36px; height: 36px;
+  background: var(--green);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 13px;
+  flex-shrink: 0;
+}
+.tl-c { flex: 1; }
+.tl-t { font-size: 16px; font-weight: 700; color: #1C4532; margin-bottom: 4px; }
+.tl-b { font-size: 15px; color: var(--text-lt); line-height: 1.85; }
+
+/* ══════════════════ TRACKER ══════════════════ */
+.trkr td:not(:first-child) {
+  text-align: center; font-size: 18px;
+  color: var(--green); cursor: pointer;
+  transition: all .2s; user-select: none;
+}
+.trkr td:not(:first-child):hover { background: #C0F0D4 !important; }
+.trkr td.ck { color: var(--gold) !important; }
+
+/* ══════════════════ MISC ══════════════════ */
+.stag {
+  display: inline-block;
+  background: rgba(46,107,79,.09);
+  border: 1px solid rgba(46,107,79,.2);
+  border-radius: 10px;
+  padding: 1px 9px; font-size: 12px;
+  color: var(--green); margin: 1px 2px; font-weight: 600;
+}
+hr { border: none; border-top: 1px solid var(--border); margin: 22px 0; }
+
+/* ══════════════════ FOOTER ══════════════════ */
+.footer {
+  background: #1C4532;
+  color: rgba(255,255,255,.55);
+  text-align: center;
+  padding: 30px 20px;
+  font-size: 14px; line-height: 2.4;
+}
+.ft-d { color: #E8C97A; font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+
+/* ══════════════════ PRINT ══════════════════ */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 1.4cm 1.6cm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-sizing: border-box !important;
+  }
+
+  .nav, .hero, .btn-pdf, .sh { display: none !important; }
+
+  /*
+   * الحل الحقيقي:
+   * A4 عرضه 210mm — الهوامش 3.2cm — يبقى للمحتوى 176.8mm
+   * نُحوّل كل قيم الشاشة (px) إلى pt بنسبة ثابتة:
+   * الشاشة 17px → الطباعة 10pt  (×0.59)
+   * هذا يجعل النص يبدو بنفس الحجم البصري على A4
+   */
+
+  html, body {
+    width: 176.8mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #F7F5F0 !important;
+    font-family: 'Cairo', 'Amiri', sans-serif !important;
+    font-size: 10pt !important;
+    line-height: 1.9 !important;
+    direction: rtl !important;
+  }
+
+  .main {
+    width: 176.8mm !important;
+    max-width: 176.8mm !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* ══ الفصول ══ */
+  .ch {
+    opacity: 1 !important;
+    transform: none !important;
+    margin: 10pt 0 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .ch-hd {
+    padding: 14pt 16pt !important;
+    border-radius: 8pt 8pt 0 0 !important;
+  }
+  .ch-bd {
+    padding: 14pt 16pt !important;
+  }
+  .ch-lb { font-size: 7pt !important; letter-spacing: 1.5pt !important; }
+  .ch-ti { font-size: 13pt !important; line-height: 1.3 !important; }
+  .ch-hd::after { font-size: 45pt !important; }
+
+  /* ══ العناوين ══ */
+  h2 {
+    font-size: 10.5pt !important;
+    margin: 14pt 0 7pt !important;
+    padding-right: 8pt !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 9.5pt !important;
+    margin: 10pt 0 5pt !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* ══ النصوص ══ */
+  p          { font-size: 10pt !important; line-height: 1.85 !important; margin: 4pt 0 !important; }
+  .lead      { font-size: 10pt !important; font-weight: 600 !important; }
+  ul li, ol li { font-size: 9.5pt !important; line-height: 1.8 !important; padding: 2pt 14pt 2pt 0 !important; }
+  ul li::before { top: 4pt !important; font-size: 6pt !important; }
+
+  /* ══ الاقتباسات ══ */
+  .qt-box    { padding: 10pt 13pt 8pt !important; margin: 9pt 0 !important; }
+  .qt-tx     { font-size: 10pt !important; line-height: 1.95 !important; margin-bottom: 4pt !important; }
+  .qt-src    { font-size: 8pt !important; }
+  .qt-sub    { font-size: 7.5pt !important; }
+  .qt-box::before { font-size: 22pt !important; top: -5pt !important; right: 10pt !important; }
+
+  /* ══ صناديق الحديث والمعلومات ══ */
+  .hd-box    { padding: 12pt 14pt !important; margin: 9pt 0 !important; }
+  .hd-box::before { font-size: 7pt !important; padding: 1pt 7pt !important; top: -7pt !important; }
+  .ib        { padding: 9pt 12pt !important; margin: 8pt 0 !important; border-radius: 6pt !important; }
+  .ib-t      { font-size: 9pt !important; margin-bottom: 4pt !important; }
+  .ib p      { font-size: 9pt !important; }
+  .wb        { padding: 9pt 12pt !important; margin: 8pt 0 !important; border-radius: 6pt !important; }
+  .wb-t      { font-size: 9pt !important; margin-bottom: 4pt !important; }
+  .wb p      { font-size: 9pt !important; }
+  .src-box   { padding: 9pt 12pt !important; margin: 8pt 0 !important; border-radius: 6pt !important; }
+  .src-box::before { font-size: 7pt !important; top: -7pt !important; }
+  .src-box p { font-size: 9pt !important; line-height: 1.8 !important; }
+  .src-lbl   { font-size: 7.5pt !important; margin-top: 4pt !important; }
+
+  /* ══ الجداول ══ */
+  .tw        { margin: 8pt 0 !important; border-radius: 6pt !important; box-shadow: none !important; }
+  table      { font-size: 8.5pt !important; }
+  thead th   { font-size: 8pt !important; padding: 6pt 9pt !important; }
+  tbody td   { font-size: 8.5pt !important; padding: 5pt 9pt !important; line-height: 1.6 !important; }
+  table      { break-inside: auto; }
+  tr         { break-inside: avoid; page-break-inside: avoid; }
+  thead      { break-inside: avoid; }
+
+  /* ══ الشبكة والكروت ══ */
+  .g2  { grid-template-columns: 1fr 1fr !important; gap: 7pt !important; margin: 8pt 0 !important; }
+  .gc  { padding: 10pt !important; border-radius: 6pt !important; }
+  .gc-n { font-size: 20pt !important; margin-bottom: 3pt !important; }
+  .gc-t { font-size: 9pt !important; margin-bottom: 2pt !important; }
+  .gc-d { font-size: 8pt !important; line-height: 1.6 !important; }
+
+  /* ══ المقارنة ══ */
+  .cmp { grid-template-columns: 1fr 1fr !important; gap: 7pt !important; margin: 8pt 0 !important; }
+  .cw, .cr { padding: 8pt 10pt !important; border-radius: 6pt !important; }
+  .cl  { font-size: 8pt !important; margin-bottom: 5pt !important; }
+  .ci  { font-size: 8.5pt !important; margin-bottom: 3pt !important; padding-right: 11pt !important; }
+
+  /* ══ الخطوات ══ */
+  .step { gap: 8pt !important; margin-bottom: 7pt !important; }
+  .sn   { min-width: 18pt !important; height: 18pt !important; font-size: 8pt !important; margin-top: 1pt !important; }
+  .sb   { font-size: 9.5pt !important; line-height: 1.8 !important; }
+
+  /* ══ التايم لاين ══ */
+  .tl-item { gap: 8pt !important; margin-bottom: 9pt !important; }
+  .tl-dot  { min-width: 22pt !important; height: 22pt !important; font-size: 8pt !important; }
+  .tl-t    { font-size: 9.5pt !important; margin-bottom: 2pt !important; }
+  .tl-b    { font-size: 9pt !important; line-height: 1.75 !important; }
+
+  /* ══ بطاقة المتابعة ══ */
+  .trkr td:not(:first-child) { font-size: 11pt !important; }
+
+  /* ══ العلامات ══ */
+  .stag { font-size: 7.5pt !important; padding: 1pt 6pt !important; }
+
+  /* ══ منع الكسر ══ */
+  .qt-box, .hd-box, .ib, .wb, .src-box,
+  .step, .tl-item, .gc, .trkr, thead {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  h2, h3, .ch-hd { break-after: avoid; page-break-after: avoid; }
+
+  hr { margin: 14pt 0 !important; }
+}
+
+/* ══════════════════ ANIMATIONS ══════════════════ */
+@keyframes fu { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+
+/* ══════════════════ MOBILE ══════════════════ */
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .ch-bd { padding: 18px 15px; }
+  .cmp { grid-template-columns: 1fr; }
+  .g2 { grid-template-columns: 1fr; }
+  .nav-t { display: none; }
+  h2 { font-size: 16px; }
+  p, ul li, ol li { font-size: 15.5px; }
+  .qt-tx { font-size: 15.5px; }
+  table { font-size: 14px; }
+  thead th { font-size: 13px; padding: 8px 10px; }
+  tbody td { padding: 8px 10px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="h-bs">بسم الله الرحمن الرحيم</div>
+  <h1 class="h-t">المنهج التربوي الإسلامي الشامل</h1>
+  <div class="h-s">للطفل من الولادة حتى السادسة عشرة</div>
+  <div class="h-dv"></div>
+  <div class="h-src">
+    تحفة المودود — ابن القيم · تربية الأولاد — علوان<br>
+    منهج التربية النبوية — سويد · إحياء علوم الدين — الغزالي<br>
+    فقه التربية — العودة · أولادنا من الجنة — رضوان
+  </div>
+  <button class="btn-pdf" onclick="printDoc()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/>
+    </svg>
+    حفظ كـ PDF
+  </button>
+</section>
+
+<!-- ══ NAV ══ -->
+<nav class="nav">
+  <div class="nav-t">المنهج التربوي</div>
+  <div class="nav-l">
+    <a href="#f1" class="nl">الأسس</a>
+    <a href="#f2" class="nl">قبل الولادة</a>
+    <a href="#f3" class="nl">٠–٣أشهر</a>
+    <a href="#f4" class="nl">٣أشهر–سنة</a>
+    <a href="#f5" class="nl">١–٣ سنوات</a>
+    <a href="#f6" class="nl">٣–٥ سنوات</a>
+    <a href="#f7" class="nl">٥–٧ سنوات</a>
+    <a href="#f8" class="nl">٧–١٠ سنوات</a>
+    <a href="#f9" class="nl">١٠–١٣ سنة</a>
+    <a href="#f10" class="nl">١٣–١٦ سنة</a>
+    <a href="#f11" class="nl">الأخطاء</a>
+    <a href="#f12" class="nl">الخطة</a>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ═══ F1 ═══ -->
+<div class="ch" id="f1">
+  <div class="ch-hd" data-n="١"><div class="ch-lb">الفصل الأول</div><div class="ch-ti">مقدمة المنهج وأسسه الشرعية</div></div>
+  <div class="ch-bd">
+
+    <div class="qt-box">
+      <div class="qt-tx">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا قُوا أَنفُسَكُمْ وَأَهْلِيكُمْ نَاراً وَقُودُهَا النَّاسُ وَالْحِجَارَةُ﴾</div>
+      <div class="qt-src">سورة التحريم: ٦</div>
+      <div class="qt-sub">قال علي رضي الله عنه: «علِّموهم وأدِّبوهم» — رواه الطبري في تفسيره</div>
+    </div>
+
+    <p class="lead">التربية فريضة إلهية لا خيار شخصي. والسنوات السبع الأولى هي أخصب المراحل — ٩٠٪ من شخصية الإنسان تتشكل قبل السابعة من عمره.</p>
+
+    <div class="src-box">
+      <p>«الصبي أمانة عند والديه وقلبه الطاهر جوهرة نفيسة ساذجة خالية عن كل نقش وصورة، وهو قابل لكل ما نُقش، ومائل إلى كل ما يُمال به إليه، فإن عُوِّد الخير وعُلِّمه نشأ عليه وسعد في الدنيا والآخرة وشاركه في ثوابه أبواه وكل معلم له ومؤدب، وإن عُوِّد الشر وأُهمل إهمال البهائم شقي وهلك وكان الوزر في رقبة القَيِّم عليه»</p>
+      <div class="src-lbl">— الإمام الغزالي، إحياء علوم الدين، فصل: رياضة الصبيان</div>
+    </div>
+
+    <h2>مصادر المنهج وما يُميّز كل مصدر</h2>
+    <div class="tw"><table>
+      <thead><tr><th>المصدر</th><th>أبرز إضافته</th></tr></thead>
+      <tbody>
+        <tr><td><strong>تحفة المودود</strong> — ابن القيم (ت٧٥١هـ)</td><td>أحكام المولود، سنن الفطرة، التدرج في الغذاء والنمو</td></tr>
+        <tr><td><strong>تربية الأولاد</strong> — علوان (ت١٤٠٧هـ)</td><td>المحاور السبعة والمسؤوليات الكبرى ووسائل التأثير</td></tr>
+        <tr><td><strong>منهج التربية النبوية</strong> — سويد</td><td>نماذج تطبيقية من السلف، الأساليب النفسية والفكرية</td></tr>
+        <tr><td><strong>إحياء علوم الدين</strong> — الغزالي (ت٥٠٥هـ)</td><td>رياضة الصبيان، آداب الطعام، التعويد والمكافأة</td></tr>
+        <tr><td><strong>فقه التربية</strong> — العودة</td><td>الحدود والمحبة، التطبيق في العصر الحديث</td></tr>
+        <tr><td><strong>أولادنا من الجنة</strong> — رضوان</td><td>البعد العاطفي والنفسي وبناء الرابطة الأسرية</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>المبادئ العشرة المشتركة بين المصادر</h2>
+    <div class="g2">
+      <div class="gc"><div class="gc-n">١</div><div class="gc-t">الفطرة لا تُكسر</div><div class="gc-d">«كل مولود يولد على الفطرة» — التربية صَوْن لا تشكيل من فراغ</div></div>
+      <div class="gc"><div class="gc-n">٢</div><div class="gc-t">التدرج قانون النمو</div><div class="gc-d">لكل مرحلة ما يناسبها — الاستعجال يُفسد والتأخير يُضيّع</div></div>
+      <div class="gc"><div class="gc-n">٣</div><div class="gc-t">القدوة فوق الكلام</div><div class="gc-d">ابن عباس تعلّم الصلاة بمراقبة النبي ﷺ — يتعلم ما يرى</div></div>
+      <div class="gc"><div class="gc-n">٤</div><div class="gc-t">المحبة شرط القبول</div><div class="gc-d">لا يقبل التوجيه ممن لا يشعر بحبه — الرابطة أولاً</div></div>
+      <div class="gc"><div class="gc-n">٥</div><div class="gc-t">الرفق في كل شيء</div><div class="gc-d">«إن الله رفيق ويحب الرفق في الأمر كله» [متفق عليه]</div></div>
+      <div class="gc"><div class="gc-n">٦</div><div class="gc-t">التعزيز يُرسّخ الخير</div><div class="gc-d">قال الغزالي: «إذا ظهر من الصبي خلق جميل فلْيُكرَم عليه»</div></div>
+      <div class="gc"><div class="gc-n">٧</div><div class="gc-t">البيئة تُشكّل الطفل</div><div class="gc-d">قال الغزالي: «يُحفظ عن قرناء السوء والتنعم»</div></div>
+      <div class="gc"><div class="gc-n">٨</div><div class="gc-t">الدعاء سلاح المربي</div><div class="gc-d">«إني لأزيد في صلاتي من أجلك» — سعيد بن المسيب لولده</div></div>
+      <div class="gc"><div class="gc-n">٩</div><div class="gc-t">الاتساق يُرسّخ الحدود</div><div class="gc-d">التناقض بين الوالدين يُعلّم الطفل أن القواعد اختيارية</div></div>
+      <div class="gc"><div class="gc-n">١٠</div><div class="gc-t">صلاح الأبوين بركة</div><div class="gc-d">﴿وَكَانَ أَبُوهُمَا صَالِحًا﴾ — الجد السابع انتفعوا بصلاحه</div></div>
+    </div>
+
+    <div class="qt-box">
+      <div class="qt-tx">«من أهمل تعليم ولده ما ينفعه وتركه سُدى، فقد أساء إليه غاية الإساءة، وأكثر الأولاد إنما جاء فسادهم من قِبَل الآباء وإهمالهم لهم»</div>
+      <div class="qt-src">ابن القيم — تحفة المودود، الباب الخامس عشر</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ F2 ═══ -->
+<div class="ch" id="f2">
+  <div class="ch-hd" data-n="٢"><div class="ch-lb">الفصل الثاني</div><div class="ch-ti">مرحلة ما قبل الولادة — التهيئة الروحية والعملية</div></div>
+  <div class="ch-bd">
+    <p class="lead">«لقد تأخرتَ كثيراً!» — قالها مالك بن نبي لمن سأله عن تربية طفله بعد شهر من ولادته. التربية تبدأ من اختيار الشريك.</p>
+
+    <h2>أولاً: اختيار الشريك — المدخل الأول للتربية</h2>
+    <div class="hd-box">
+      <div class="qt-tx">«تُنكح المرأة لأربع: لمالها ولحسبها ولجمالها ولدينها، فاظفر بذات الدين تربت يداك»</div>
+      <div class="qt-src">رواه البخاري ومسلم عن أبي هريرة رضي الله عنه</div>
+    </div>
+    <p>وقال ﷺ: «تخيّروا لنطفكم» [ابن ماجه، حسن] — المقصود بالدين عملياً:</p>
+    <ul>
+      <li><em>التقوى العملية:</em> الالتزام بالفرائض في اليومي لا في المناسبات فحسب</li>
+      <li><em>حسن الخلق مع الأهل:</em> «خيركم خيركم لأهله» [الترمذي]</li>
+      <li><em>الاتزان النفسي:</em> الشريك القلق أو الغاضب ينقل توتره للأطفال</li>
+      <li><em>الكفاية المادية النسبية:</em> تُتيح الوقت للتربية</li>
+    </ul>
+
+    <h2>ثانياً: الأدعية المسنونة</h2>
+    <div class="tw"><table>
+      <thead><tr><th>الدعاء</th><th>التوقيت</th></tr></thead>
+      <tbody>
+        <tr><td>﴿رَبِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً﴾ [آل عمران:٣٨]</td><td>بعد كل صلاة</td></tr>
+        <tr><td>﴿رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ﴾ [الفرقان:٧٤]</td><td>في السجود يومياً</td></tr>
+        <tr><td>«بسم الله، اللهم جنّبنا الشيطان وجنّب الشيطان ما رزقتنا»</td><td>عند الجماع [متفق عليه]</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>ثالثاً: صلاح الأم أثناء الحمل</h2>
+    <div class="src-box">
+      <p>قال ابن القيم: «إن للغذاء الذي يُغذَّى به الطفل أثراً بيّناً في طباعه وأخلاقه، ولهذا نُهي عن استئجار المجنونة والحمقاء والفاجرة للرضاع»</p>
+      <div class="src-lbl">— ابن القيم، تحفة المودود، الباب السادس عشر</div>
+    </div>
+    <ul>
+      <li><strong>تلاوة القرآن:</strong> الجنين يسمع من الأسبوع الثامن عشر — القرآن أولى ما يُسمَّع</li>
+      <li><strong>اجتناب الغضب المديد:</strong> هرمون التوتر ينتقل عبر المشيمة ويؤثر على الجهاز العصبي</li>
+      <li><strong>الأكل من الحلال الطيب:</strong> استشهد به ابن القيم صراحةً في باب التربية</li>
+      <li><strong>الطمأنينة والذكر:</strong> ﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</li>
+    </ul>
+
+    <h2>رابعاً: أحكام التسمية — من ابن القيم</h2>
+    <p>خصّص ابن القيم الباب الثامن كاملاً لأحكام التسمية في عشرة فصول:</p>
+    <ul>
+      <li><strong>أفضل الأسماء:</strong> عبدالله وعبدالرحمن — «أحب الأسماء إلى الله» [مسلم]</li>
+      <li><strong>ثم أسماء الأنبياء:</strong> محمد وإبراهيم وعيسى وموسى</li>
+      <li><strong>المحرّم:</strong> كل اسم معبَّد لغير الله كـ «عبدالنبي»</li>
+      <li><strong>المكروه:</strong> ما يوهم التزكية كـ «نافع» و«بركة» و«يسار»</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══ F3 ═══ -->
+<div class="ch" id="f3">
+  <div class="ch-hd" data-n="٣"><div class="ch-lb">الفصل الثالث</div><div class="ch-ti">الولادة – ٣ أشهر — بناء الرابطة والفطرة</div></div>
+  <div class="ch-bd">
+    <p class="lead">قال ابن القيم: «إن للمولود حقوقاً شرعية تبدأ لحظة ولادته، وإن تضييعها جناية على الأمانة التي أودعها الله في يد الوالدين».</p>
+
+    <h2>أولاً: سنن الولادة السبع وحِكمتها</h2>
+    <div class="tw"><table>
+      <thead><tr><th>السنة</th><th>الدليل</th><th>الحكمة</th></tr></thead>
+      <tbody>
+        <tr><td><strong>الأذان في الأذن اليمنى</strong></td><td>أبو داود والترمذي</td><td>أول كلمة يسمعها التوحيد — الفطرة تُفتتح بالله</td></tr>
+        <tr><td><strong>الإقامة في الأذن اليسرى</strong></td><td>البيهقي</td><td>الدين يُحيط أذنيه كلتيهما</td></tr>
+        <tr><td><strong>التحنيك بتمرة</strong></td><td>متفق عليه — فعل النبي ﷺ</td><td>أول طعم حلاوة — ويُستحب يد رجل صالح</td></tr>
+        <tr><td><strong>التسمية في اليوم السابع</strong></td><td>الترمذي وصحّحه</td><td>الهوية الأولى — الاسم الحسن رفيق عمر</td></tr>
+        <tr><td><strong>العقيقة في اليوم السابع</strong></td><td>أحمد — صحيح</td><td>«كل غلام مرتهن بعقيقته» — شكر وفكاك</td></tr>
+        <tr><td><strong>حلق الرأس والتصدق بوزنه</strong></td><td>الترمذي والحاكم</td><td>التواضع — وزنه فضة للمحتاجين</td></tr>
+        <tr><td><strong>الختان للذكر</strong></td><td>سنن الفطرة — متفق</td><td>الطهارة وإتمام الفطرة الإبراهيمية</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>ثانياً: الرضاعة الطبيعية</h2>
+    <div class="qt-box">
+      <div class="qt-tx">﴿وَالْوَالِدَاتُ يُرْضِعْنَ أَوْلَادَهُنَّ حَوْلَيْنِ كَامِلَيْنِ لِمَنْ أَرَادَ أَن يُتِمَّ الرَّضَاعَةَ﴾</div>
+      <div class="qt-src">سورة البقرة: ٢٣٣</div>
+    </div>
+    <ul>
+      <li>أساس الرابطة العاطفية الأولى بين الأم والطفل</li>
+      <li>قال ابن القيم: «للغذاء أثر في الطبع» — الأم الصالحة الأولى</li>
+      <li>الطفل يسمع دقات قلب أمه أشهراً — الرضاعة تُعيده لذلك الأمان</li>
+      <li>مدتها سنتان كاملتان بنص القرآن</li>
+    </ul>
+
+    <h2>ثالثاً: فصول ابن القيم في رعاية الرضيع</h2>
+    <div class="src-box">
+      <p>«فصل: يقتصر طعامهم على اللبن وحده إلى نبات أسنانهم. فصل: تدريجهم في الغذاء. فصل: بكاء الطفل وصراخه وانتفاعه بذلك — فإن البكاء يُفتح به الدماغ. فصل: لا يُهمل أمر قماطه ورباطه. فصل: يُوقى الطفل كل أمر يُفزعه — فإن الفزع يُحدث له أمراضاً. فصل: الحذر من حمل الطفل والمشي به قبل وقته فإن ذلك يُضعف أطرافه»</p>
+      <div class="src-lbl">— ابن القيم، تحفة المودود، الباب السادس عشر — نصوص حرفية</div>
+    </div>
+
+    <h2>رابعاً: ما يحتاجه الطفل — رعاية لا تعليم</h2>
+    <div class="tl-item"><div class="tl-dot">١</div><div class="tl-c"><div class="tl-t">الاستجابة الفورية للبكاء</div><div class="tl-b">البكاء لغته الوحيدة الآن وله وظيفة نمائية كما نبّه ابن القيم. أجبْ فوراً في الأشهر الثلاثة الأولى — لا «تدريب» على الانتظار.</div></div></div>
+    <div class="tl-item"><div class="tl-dot">٢</div><div class="tl-c"><div class="tl-t">التلامس الجسدي — الحمل واللمس</div><div class="tl-b">النبي ﷺ كان يحمل أطفال الصحابة ويقبّلهم [سويد في المنهج النبوي]. لكن نبّه ابن القيم: «يُمنع من حملهم قبل ثلاثة أشهر فصاعداً» — لا إجلاس مبكر.</div></div></div>
+    <div class="tl-item"><div class="tl-dot">٣</div><div class="tl-c"><div class="tl-t">سماع القرآن يومياً</div><div class="tl-b">أسمعه القرآن ولو ربع ساعة — يسمع الإيقاع الإلهي قبل أن يعقله ويُحبه حين يكبر.</div></div></div>
+    <div class="tl-item"><div class="tl-dot">٤</div><div class="tl-c"><div class="tl-t">صون أمانه من الفزع</div><div class="tl-b">نبّه ابن القيم: «يُوقى الطفل كل أمر يُفزعه» — أصوات عالية مفاجئة، خلافات حادة أمامه، ضحك صاخب في وجهه.</div></div></div>
+
+    <div class="hd-box">
+      <div class="qt-tx">جاء رجل إلى النبي ﷺ فقال: إنك تُقبّل الصبيان وما نُقبّلهم. فقال ﷺ: «أوَأملك أن نزع الله من قلبك الرحمة؟»</div>
+      <div class="qt-src">رواه البخاري ومسلم</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ F4 ═══ -->
+<div class="ch" id="f4">
+  <div class="ch-hd" data-n="٤"><div class="ch-lb">الفصل الرابع</div><div class="ch-ti">٣ أشهر – سنة — تنمية الحواس وبناء الأمان النفسي</div></div>
+  <div class="ch-bd">
+    <p class="lead">هذه المرحلة هي «مرحلة بناء الثقة الأساسية» — الطفل الذي يبنيها يكبر مستقراً، والمحروم منها يبقى يبحث عن الأمان طوال عمره.</p>
+
+    <h2>أولاً: خريطة النمو وواجب الوالدين</h2>
+    <div class="tw"><table>
+      <thead><tr><th>الشهر</th><th>ما يفعله</th><th>واجب الوالدين</th></tr></thead>
+      <tbody>
+        <tr><td>٣-٤ أشهر</td><td>يبتسم اجتماعياً، يتتبع الحركة</td><td>استجب بابتسامة وصوت دافئ</td></tr>
+        <tr><td>٥-٦ أشهر</td><td>يجلس بمساعدة، يُمسك الأشياء</td><td>لا تُمسكه دائماً — دعه يكتشف</td></tr>
+        <tr><td>٦-٧ أشهر</td><td>يبدأ الأكل الصلب اللين</td><td>ابدأ بالحلال الطيب الطازج</td></tr>
+        <tr><td>٨-٩ أشهر</td><td>قلق من الغرباء — طبيعي وصحي</td><td>لا تقسره على الانفتاح</td></tr>
+        <tr><td>١٠-١٢ شهر</td><td>أولى الكلمات، يحاول الوقوف</td><td>شجّعه دون ضغط</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>ثانياً: التربية الحسية الإسلامية</h2>
+    <p>من سويد في «منهج التربية النبوية»: ربط كل تجربة حسية باسم من أسماء الله:</p>
+    <div class="tw"><table>
+      <thead><tr><th>التجربة</th><th>الاسم الإلهي</th><th>ما تقوله</th></tr></thead>
+      <tbody>
+        <tr><td>عند إطعامه</td><td>الرزاق</td><td>«الله رزقنا يا حبيبي — قل: بسم الله»</td></tr>
+        <tr><td>عند الإضاءة</td><td>النور</td><td>«الله نور السماوات والأرض»</td></tr>
+        <tr><td>عند المطر</td><td>الرحمن</td><td>«هذه رحمة الله تنزل علينا»</td></tr>
+        <tr><td>عند الأشجار</td><td>الخالق</td><td>«الله خلق هذه الشجرة الجميلة»</td></tr>
+        <tr><td>عند نومه</td><td>الحافظ السلام</td><td>آية الكرسي والمعوذتان</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>ثالثاً: بناء الأمان النفسي</h2>
+    <div class="cmp">
+      <div class="cw">
+        <div class="cl">✗ ما يُحطم الأمان</div>
+        <div class="ci">ترك الطفل يبكي طويلاً «حتى يتعلم»</div>
+        <div class="ci">الخلافات الحادة أمامه</div>
+        <div class="ci">التخويف بالغول والظلام</div>
+        <div class="ci">تغيير مقدمي الرعاية باستمرار</div>
+        <div class="ci">الصراخ العالي في وجهه</div>
+      </div>
+      <div class="cr">
+        <div class="cl">✓ ما يبني الأمان</div>
+        <div class="ci">الاستجابة الفورية ثم التدريج</div>
+        <div class="ci">الروتين الثابت — نوم وأكل</div>
+        <div class="ci">التعبير عن الحب يومياً</div>
+        <div class="ci">صوت هادئ وابتسامة دائمة</div>
+        <div class="ci">استقرار مقدم الرعاية</div>
+      </div>
+    </div>
+
+    <h3>لماذا الأمان النفسي مهم جداً؟ — شرح للمبتدئ</h3>
+    <p>تخيّل أنك في بلد غريب لا تعرف لغته ولا قوانينه، ولا تعرف إن كان من حولك سيؤذونك أم يحمونك. هذا بالضبط ما يشعر به الطفل في أشهره الأولى. إذا وجد من يستجيب له باستمرار بنى في داخله قناعة: «العالم آمن، الناس يُساعدون». وإذا وجد التجاهل بنى قناعة معاكسة تُلازمه سنوات.</p>
+    <p>هذا ما يسميه علماء النفس «الثقة الأساسية» — وهي الأساس الذي تُبنى عليه ثقته بالله والناس لاحقاً.</p>
+
+    <h3>الاستجابة الفورية — هل هذا دلال؟</h3>
+    <p>سؤال يسأله كثير من الآباء: «ألا نُدلّله إذا أجبنا كل بكاء؟» الجواب: <strong>لا دلال في هذا العمر أبداً</strong>. الدلال هو إعطاؤه ما يضرّه أو ما لا يحتاجه. أما الاستجابة للبكاء فهي تلبية لحاجة حقيقية — الجوع، الألم، الخوف، الحاجة للدفء. الطفل في هذا العمر لا يستطيع التلاعب لأن مركز الحساب في دماغه لم يتطور بعد.</p>
+
+    <div class="wb">
+      <div class="wb-t">الشاشات قبل العامين — تحذير مهم</div>
+      <p>لا شاشات قبل العامين — توصية أكاديمية طب الأطفال مبنية على مئات الدراسات. كل ساعة أمام الشاشة في هذا السن تُؤخر تطور اللغة ٦ أسابيع وفق الدراسات. والسبب بسيط: الدماغ ينمو بالتفاعل الحقيقي ذهاباً وإياباً — الشاشة تعطي من جهة واحدة فقط فلا ينمو الدماغ. فكلمة واحدة تسمعها من أمك تساوي مئة كلمة تسمعها من الشاشة.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ F5 ═══ -->
+<div class="ch" id="f5">
+  <div class="ch-hd" data-n="٥"><div class="ch-lb">الفصل الخامس</div><div class="ch-ti">١ – ٣ سنوات — اللغة والهوية والعواطف والحدود</div></div>
+  <div class="ch-bd">
+    <div class="qt-box">
+      <div class="qt-tx">«اعلم أن الطريق في رياضة الصبيان من أهم الأمور وأوكدها، والصبي أمانة عند والديه، وهو قابل لكل ما نُقش، ومائل إلى كل ما يُمال به إليه»</div>
+      <div class="qt-src">الإمام الغزالي — إحياء علوم الدين، كتاب رياضة النفس</div>
+    </div>
+
+    <h2>أولاً: تعليم اللغة الإيمانية الأولى</h2>
+    <div class="hd-box">
+      <div class="qt-tx">«كان الغلام إذا أفصح من بني عبد المطلب علّمه النبي ﷺ: ﴿الحمد لله الذي لم يتخذ ولداً ولم يكن له شريك في الملك﴾ — سبع مرات»</div>
+      <div class="qt-src">رواه علماء السيرة، ذكره سويد في منهج التربية النبوية</div>
+    </div>
+    <p>أول ما يُعلَّم الطفل حين يُفصح هو آية في التوحيد:</p>
+    <div class="tw"><table>
+      <thead><tr><th>ما يُعلَّم</th><th>الوقت</th><th>الأسلوب</th></tr></thead>
+      <tbody>
+        <tr><td>بسم الله</td><td>قبل كل أكل</td><td>امسك يده وقلها بصوت مبهج</td></tr>
+        <tr><td>الحمد لله</td><td>بعد الأكل وعند الفرح</td><td>قلها أنت فيُقلّدك</td></tr>
+        <tr><td>السلام عليكم</td><td>عند الدخول والخروج</td><td>استقبله في الباب بالسلام</td></tr>
+        <tr><td>شكراً وعفواً</td><td>في كل تفاعل</td><td>قلها أنت أولاً دائماً</td></tr>
+        <tr><td>الله أكبر</td><td>عند الأذان</td><td>توقّف معه واستمع</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>ثانياً: التعامل مع نوبات الغضب</h2>
+
+    <h3>أولاً — لماذا تحدث نوبات الغضب؟ شرح للمبتدئ</h3>
+    <p>نوبات الغضب في هذا السن (١-٣ سنوات) طبيعية تماماً ويمر بها ٩٠٪ من الأطفال. والسبب ليس «العناد» ولا «الدلال» — السبب علمي: الطفل في هذا العمر يشعر بمشاعر قوية كالكبار (إحباط، خيبة أمل، غضب) لكن الفص الجبهي من دماغه — المسؤول عن ضبط النفس — لم يكتمل نموه بعد. النتيجة: عاطفة كبيرة بلا كابح. وهو مثل كأس ممتلئة بالماء، أي حركة تُسكبها. لذلك الهجوم عليه في هذه اللحظة يزيد الوضع سوءاً.</p>
+
+    <div class="src-box">
+      <p>«فإن خالف مرة واحدة فينبغي أن يتغافل عنه ولا يُهتك ستره ولا يُكاشَفه... فإن عاد ثانياً أن يُعاتَب سرّاً ويُعظَّم الأمر فيه ويُقال له: إياك أن تعود لمثل هذا فتفتضح بين الناس»</p>
+      <div class="src-lbl">— الغزالي، إحياء علوم الدين، رياضة الصبيان</div>
+    </div>
+
+    <h3>ثانياً — الخطوات العملية أثناء النوبة</h3>
+    <div class="step"><div class="sn">١</div><div class="sb"><strong>لا تنفجر أنت:</strong> غضبك يُضاعف غضبه — هدوؤك يُهدّئه. تذكّر: هو لا يتعمد إزعاجك، هو يفقد السيطرة على نفسه.</div></div>
+    <div class="step"><div class="sn">٢</div><div class="sb"><strong>الحضور الهادئ دون تفاعل:</strong> لا تتجاهله تماماً (يُشعره بالوحدة) ولا تُكافئه بالاهتمام الزائد — فقط كن قريباً وهادئاً تقول بجسدك: «أنا هنا وأنت آمن».</div></div>
+    <div class="step"><div class="sn">٣</div><div class="sb"><strong>إذا آذى نفسه:</strong> امسكه برفق بلا ضغط — ليس عقوبة بل حماية — قل بهدوء: «أنا أمسكك حتى تهدأ».</div></div>
+    <div class="step"><div class="sn">٤</div><div class="sb"><strong>بعد الهدوء — التواصل:</strong> انزل لمستواه، انظر في عينيه، وقل: «كنت زعلان؟ أنا أفهمك» — ثم اشرح ببساطة لماذا «لا».</div></div>
+    <div class="step"><div class="sn">٥</div><div class="sb"><strong>الثبات على الحد:</strong> «إن الله يحب الرفق» — لكن الرفق لا يعني الاستسلام. الحد ثابت مع الرحمة.</div></div>
+
+    <div class="tw"><table>
+      <thead><tr><th>الخطأ الشائع</th><th>ماذا يُعلّم الطفل</th><th>الصواب</th></tr></thead>
+      <tbody>
+        <tr><td>الصراخ في وجهه</td><td>الغضب طريقة للحصول على الاهتمام</td><td>الهدوء الكامل — ابتعد خطوة إن احتجت</td></tr>
+        <tr><td>الضرب على اليدين أو الوجه</td><td>القوي يُعبّر بالجسد</td><td>«نهى ﷺ عن ضرب الوجه» [أبو داود]</td></tr>
+        <tr><td>التجاهل التام</td><td>مشاعره لا تُهم أحداً</td><td>حضور هادئ دون تفاعل مع الغضب</td></tr>
+        <tr><td>الاستسلام لمطالبه</td><td>الغضب يُحقق المكاسب دائماً</td><td>ثبات على الحد مع الرحمة والصبر</td></tr>
+        <tr><td>الإحراج أمام الناس</td><td>عدوانية دفاعية مزمنة</td><td>قال الغزالي: «يُعاتَب سرّاً»</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>ثالثاً: الحدود بمحبة — من العودة</h2>
+    <p>قال سلمان العودة: «الحب والحدود ليسا ضدين — كل واحد منهما يحتاج الآخر ليكتمل».</p>
+    <div class="tw"><table>
+      <thead><tr><th>الحد</th><th>أمثلة</th><th>الأسلوب</th></tr></thead>
+      <tbody>
+        <tr><td><strong>الأحمر</strong> — لا تفاوض</td><td>الأذى والخطر والكذب المتعمد</td><td>«لا» حازمة هادئة — مرة واحدة</td></tr>
+        <tr><td><strong>البرتقالي</strong> — نقاش محدود</td><td>وقت النوم، نوع الطعام</td><td>خيارين: «تريد التفاحة أم الموز؟»</td></tr>
+        <tr><td><strong>الأخضر</strong> — حرية كاملة</td><td>اللعبة المختارة، ترتيب غرفته</td><td>اسمح له يختار بحرية تامة</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>رابعاً: اللعب — عبادة تربوية</h2>
+    <div class="src-box">
+      <p>«ركب الحسن والحسين على ظهر النبي ﷺ وهو ساجد فأطال السجود حتى نزلا. فقيل له. قال: إن ابني ارتحلني فكرهت أن أُعجله»</p>
+      <div class="src-lbl">— رواه النسائي وصحّحه الألباني، ذكره سويد</div>
+    </div>
+    <ul>
+      <li><strong>اللعب الحسي:</strong> رمل وماء وطين — يطور الحواس والإدراك</li>
+      <li><strong>اللعب التخيلي:</strong> تغذية «دمية» أو مكالمة هاتف خشبي — يُنمّي التفكير الرمزي</li>
+      <li><strong>اللعب البدني:</strong> الجري والقفز والتدحرج — ضرورة بيولوجية</li>
+      <li><strong>اللعب مع الوالد:</strong> الأثر الأبقى في بناء رابطة الأبوة</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══ F6 ═══ -->
+<div class="ch" id="f6">
+  <div class="ch-hd" data-n="٦"><div class="ch-lb">الفصل السادس</div><div class="ch-ti">٣ – ٥ سنوات — الأخلاق والتوحيد والقصة</div></div>
+  <div class="ch-bd">
+    <p class="lead">قال الغزالي: «ينبغي أن يُعوَّد الصبي في أول أمره على هذه الآداب، فإن الصبي ينشأ على ما عوّده والداه» — التعويد في هذه المرحلة أيسر وأثبت.</p>
+
+    <h2>أولاً: آداب الطعام — أول تأديب عند الغزالي</h2>
+    <div class="src-box">
+      <p>«وأول ما يغلب على الصبي من الصفات: شره الطعام، فينبغي أن يُؤدَّب فيه: أن لا يأخذ الطعام إلا بيمينه، وأن يقول: «بسم الله»، وأن يأكل مما يليه، وأن لا يُبادر قبل غيره، وأن لا يُسرع في الأكل، وأن يُجيد المضغ، وأن يُحبَّب إليه الإيثار بالطعام وقلة المبالاة به والقناعة»</p>
+      <div class="src-lbl">— الغزالي، إحياء علوم الدين، رياضة الصبيان — نص حرفي</div>
+    </div>
+
+    <h2>ثانياً: تعليم التوحيد بلغة الطفل</h2>
+    <div class="qt-box">
+      <div class="qt-tx">﴿وَإِذْ قَالَ لُقْمَانُ لِابْنِهِ وَهُوَ يَعِظُهُ يَا بُنَيَّ لَا تُشْرِكْ بِاللَّهِ إِنَّ الشِّرْكَ لَظُلْمٌ عَظِيمٌ﴾</div>
+      <div class="qt-src">سورة لقمان: ١٣ — بدأ لقمان بالتوحيد لأنه الأساس</div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>سؤال الطفل</th><th>الإجابة التربوية</th><th>ما تُغرسه</th></tr></thead>
+      <tbody>
+        <tr><td>«من صنع السماء؟»</td><td>«الله صنع كل شيء وصنعك لأنه يُحبك»</td><td>الإيمان بالخالق + الشعور بالحب</td></tr>
+        <tr><td>«أين الله؟»</td><td>«الله قريب يسمع كلامنا دائماً»</td><td>قُرب الله والمراقبة الإيجابية</td></tr>
+        <tr><td>«لماذا مات جدي؟»</td><td>«الله يحبه فأخذه عنده — سنراه في الجنة»</td><td>الموت غير مخيف، الجنة أمل</td></tr>
+        <tr><td>«لماذا نصلي؟»</td><td>«لأننا نُحب الله ونشكره — مثل شكر أمك»</td><td>الصلاة شكر ومحبة</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="wb">
+      <div class="wb-t">خطأ شائع في تعليم التوحيد</div>
+      <p>ربط الله فقط بالعقوبة: «الله سيعاقبك» — يبني صورة مُرعبة يتجنبها الطفل حين يكبر. الصواب: أسّس صورة الله المحب الرحيم أولاً، ثم تأتي الهيبة توازناً طبيعياً.</p>
+    </div>
+
+    <h2>ثالثاً: الأخلاق التي تُزرع الآن</h2>
+    <div class="tw"><table>
+      <thead><tr><th>الخلق</th><th>الدليل</th><th>التطبيق العملي</th></tr></thead>
+      <tbody>
+        <tr><td><strong>الصدق</strong></td><td>«من قال لصبي: تعال هاك ثم لم يُعطه فهي كذبة» [أحمد]</td><td>وعدٌ = تنفيذ — لا استثناء أبداً</td></tr>
+        <tr><td><strong>الأمانة</strong></td><td>«أدِّ الأمانة» [أبو داود]</td><td>أعطه مسؤولية صغيرة وائتمنه</td></tr>
+        <tr><td><strong>الرحمة</strong></td><td>«من لا يَرحم لا يُرحَم» [متفق]</td><td>أمامه تعامل برحمة مع الحيوان</td></tr>
+        <tr><td><strong>الشجاعة</strong></td><td>﴿لَا تَخَفْ﴾ — ٧٠+ مرة في القرآن</td><td>شجّعه على التجربة وتقبّل الفشل</td></tr>
+        <tr><td><strong>الكرم</strong></td><td>«لا يؤمن حتى يحب لأخيه ما يحب لنفسه»</td><td>اجعل الإعطاء تجربة ممتعة</td></tr>
+        <tr><td><strong>التواضع</strong></td><td>قال الغزالي: «يُمنع من أن يفتخر على أقرانه»</td><td>لا تُفاخر به أمامه</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>رابعاً: تعليم الصلاة بالمحبة</h2>
+    <div class="hd-box">
+      <div class="qt-tx">«مروا أولادكم بالصلاة وهم أبناء سبع سنين»</div>
+      <div class="qt-src">رواه أبو داود وصحّحه الألباني — الأمر يبدأ عند السابعة</div>
+    </div>
+    <p>قبل السابعة: التحبيب والتعريف لا الإلزام:</p>
+    <div class="step"><div class="sn">١</div><div class="sb"><strong>أوقف كل شيء عند الأذان:</strong> يتعلم أن الأذان له ثقل خاص</div></div>
+    <div class="step"><div class="sn">٢</div><div class="sb"><strong>صلّ أمامه كل صلاة:</strong> ابن عباس تعلّم الصلاة بمراقبة النبي ﷺ [البخاري]</div></div>
+    <div class="step"><div class="sn">٣</div><div class="sb"><strong>دعه يحاكيك:</strong> حتى لو «يلعب الصلاة» — النبي ﷺ صلى يحمل أمامة [البخاري]</div></div>
+    <div class="step"><div class="sn">٤</div><div class="sb"><strong>سجادة صغيرة باسمه:</strong> يشعر بالانتماء للعبادة</div></div>
+    <div class="step"><div class="sn">٥</div><div class="sb"><strong>اربطها بشيء يحبه:</strong> «بعد الصلاة نروح الحديقة»</div></div>
+
+    <h2>خامساً: القصص القرآنية</h2>
+    <div class="tw"><table>
+      <thead><tr><th>القصة</th><th>القيمة</th><th>طريقة السرد</th></tr></thead>
+      <tbody>
+        <tr><td>إسماعيل والبئر</td><td>التوكل والطاعة</td><td>«نبع زمزم لما صبرت أمه»</td></tr>
+        <tr><td>يوسف وإخوته</td><td>الصبر والعفو</td><td>فصل كل ليلة — كمسلسل</td></tr>
+        <tr><td>موسى في الصندوق</td><td>حفظ الله لمن آمن</td><td>«ألقته في النهر وحفظه الله»</td></tr>
+        <tr><td>نوح وبناء السفينة</td><td>الصبر الطويل</td><td>«بنى ألف سنة والناس يضحكون»</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ═══ F7 ═══ -->
+<div class="ch" id="f7">
+  <div class="ch-hd" data-n="٧"><div class="ch-lb">الفصل السابع</div><div class="ch-ti">٥ – ٧ سنوات — التمييز والتعبد والضمير</div></div>
+  <div class="ch-bd">
+    <p class="lead">قال ابن القيم: «سن التمييز إذا صار ابن سبع» — هذه المرحلة تحضير لتلك اللحظة الكبيرة.</p>
+
+    <h2>أولاً: الوصية النبوية لابن عباس</h2>
+    <div class="hd-box">
+      <div class="qt-tx">«يا غلام، إني أعلّمك كلمات: احفظ الله يحفظك، احفظ الله تجده تجاهك، إذا سألت فاسأل الله، وإذا استعنت فاستعن بالله»</div>
+      <div class="qt-src">رواه الترمذي وقال: حسن صحيح — قاله ﷺ لابن عباس وهو غلام</div>
+    </div>
+    <p>هذا الحديث مثال تطبيقي كامل: <strong>استحضار الاسم، توجيه بكلمات قصيرة محفوظة، ربط كل شيء بالله</strong>.</p>
+
+    <h2>ثانياً: تعليم الصلاة — منهج تدريجي</h2>
+    <div class="step"><div class="sn">١</div><div class="sb"><strong>الوضوء بالتطبيق:</strong> يدٌ على يد — الذاكرة العضلية أقوى من الكلام</div></div>
+    <div class="step"><div class="sn">٢</div><div class="sb"><strong>الفاتحة أولاً:</strong> ٧ كلمات يومياً مع سماع التسجيل ٢٠ مرة قبل الحفظ</div></div>
+    <div class="step"><div class="sn">٣</div><div class="sb"><strong>حركات الصلاة:</strong> بلا قراءة أولاً — الجسد يتعلم قبل اللسان</div></div>
+    <div class="step"><div class="sn">٤</div><div class="sb"><strong>الأذكار تدريجياً:</strong> «سبحان ربي العظيم» ← «سبحان ربي الأعلى» ← التشهد</div></div>
+    <div class="step"><div class="sn">٥</div><div class="sb"><strong>المسجد:</strong> خذه قبل السابعة ليألفه ويُحبه</div></div>
+
+    <h2>ثالثاً: منهج حفظ القرآن</h2>
+    <div class="src-box">
+      <p>قال سعيد بن جبير حين رأى طفلاً قد جمع القرآن فأعجبه وقال لأبيه: «مثلك يُعلّم مثل هذا!» — تعجباً من إنجاز التعليم المبكر ومديحاً</p>
+      <div class="src-lbl">— رواه المزّي في تهذيب الكمال، ذكره سويد</div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>الخطوة</th><th>التفصيل</th></tr></thead>
+      <tbody>
+        <tr><td><strong>السماع أولاً</strong></td><td>أسمعه الآية ٣٠ مرة قبل طلب الحفظ</td></tr>
+        <tr><td><strong>كلمات معدودة</strong></td><td>٣-٥ كلمات يومياً — القليل الدائم يفوق</td></tr>
+        <tr><td><strong>ربط المعنى</strong></td><td>«الحمد لله» = شكر الله على كل نعمة</td></tr>
+        <tr><td><strong>مراجعة أسبوعية</strong></td><td>راجع الأسبوع كله قبل إضافة جديد</td></tr>
+        <tr><td><strong>لوحة التتبع</strong></td><td>نجمة لاصقة بكل آية — يُحب رؤية تقدمه</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>ترتيب السور:</strong> الفاتحة ← الإخلاص ← الفلق ← الناس ← الكوثر ← العصر ← القدر ← الضحى ← الشرح</p>
+
+    <h2>رابعاً: تربية الضمير</h2>
+    <ul>
+      <li><strong>مفهوم الإحسان:</strong> «الله يرانا دائماً ويفرح حين نعمل الخير»</li>
+      <li><strong>الندم الصحيح:</strong> الخطأ يُصلح لا يُخفى</li>
+      <li><strong>الاعتذار بالقدوة:</strong> اعتذر أنت له حين تُخطئ — أقوى درس</li>
+      <li><strong>السؤال لا الأمر:</strong> «ماذا تظن كان الصواب؟» — يُنمّي الضمير</li>
+      <li><strong>الثناء على الاعتراف:</strong> «شكراً لأنك صادق — هذا شجاعة»</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══ F8: 7-10 ═══ -->
+<div class="ch" id="f8">
+  <div class="ch-hd" data-n="٨"><div class="ch-lb">الفصل الثامن</div><div class="ch-ti">المرحلة السادسة: ٧ – ١٠ سنوات<br><small style="font-size:15px;font-weight:500;opacity:.9;">مرحلة التأديب والمحاسبة — «أدِّبْه سبعاً»</small></div></div>
+  <div class="ch-bd">
+
+    <div class="qt-box">
+      <div class="qt-tx">«لاعِبْ ابنك سبعاً، وأدِّبْه سبعاً، وصاحِبْه سبعاً، ثم أَلقِ حبله على غاربه»</div>
+      <div class="qt-src">أثر عن علي رضي الله عنه — ذكره كثير من العلماء في التربية</div>
+      <div class="qt-sub">السنوات السبع الثانية (٧-١٤) هي مرحلة التأديب والمحاسبة — الجدية تبدأ هنا</div>
+    </div>
+
+    <p class="lead">قال النبي ﷺ: «مروا أولادكم بالصلاة وهم أبناء سبع، واضربوهم عليها وهم أبناء عشر» [أبو داود، صحيح]. هذا الحديث يُحدد بدقة: عند السابعة يبدأ الأمر، وعند العاشرة تبدأ المحاسبة الجدية. المرحلة كلها (٧-١٠) هي الجسر بين اللعب والمسؤولية.</p>
+
+    <h2>أولاً: لماذا تتغير أسلوب التربية عند السابعة؟</h2>
+    <p>قال ابن القيم: «سن التمييز إذا صار ابن سبع» — في هذه السن يكتمل نمو الفص الجبهي من الدماغ بما يكفي لتحمّل المسؤولية والمحاسبة. الطفل الآن يفهم العلاقة بين الفعل وعواقبه، ويمكنه التحكم في مشاعره بشكل معقول. لهذا تبدأ الشريعة الأمر بالصلاة عند هذا السن.</p>
+    <p>والتحول ليس من الحب إلى القسوة — بل من التحبيب إلى التعليم الجاد، ومن «اللعب معه» إلى «العمل معه».</p>
+
+    <h2>ثانياً: الصلاة — من التحبيب إلى الإلزام</h2>
+    <div class="hd-box">
+      <div class="qt-tx">«مروا أولادكم بالصلاة وهم أبناء سبع، واضربوهم عليها وهم أبناء عشر، وفرّقوا بينهم في المضاجع»</div>
+      <div class="qt-src">رواه أبو داود وصحّحه الألباني — الحديث الأساس لمرحلة ٧-١٠</div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>السن</th><th>الأسلوب</th><th>التطبيق</th></tr></thead>
+      <tbody>
+        <tr><td>٥-٦ سنوات</td><td>التحبيب والمحاكاة</td><td>يُصلّي معك إن أراد — لا إلزام</td></tr>
+        <tr><td>٧ سنوات</td><td>الأمر المحبب</td><td>«حان وقت الصلاة يا ابني — هيا معاً»</td></tr>
+        <tr><td>٨-٩ سنوات</td><td>المتابعة والتشجيع</td><td>«صلّيت الفجر؟» — مع التعزيز لا التقريع</td></tr>
+        <tr><td>١٠ سنوات</td><td>المحاسبة الجدية</td><td>عواقب واضحة على الإهمال — بلا تساهل</td></tr>
+      </tbody>
+    </table></div>
+    <div class="ib">
+      <div class="ib-t">معنى «الضرب على الصلاة» عند العاشرة</div>
+      <p>قال بعض العلماء إن المقصود: إشعاره بجدية الأمر عبر عقوبة تناسب السن، لا الضرب المُؤلم. والمعنى التربوي: وصلنا لمرحلة لا يكفي فيها الأمر وحده — لابد من عاقبة حقيقية. يمكن استخدام الحرمان من شيء يحبه كبديل فعّال في عصرنا. المهم: الجدية لا اللامبالاة.</p>
+    </div>
+
+    <h2>ثالثاً: القرآن — مرحلة الإتقان والحفظ المنهجي</h2>
+    <p>ما بدأ من حفظ قبل السابعة، يصبح الآن منهجاً منظماً يومياً. الطفل في هذه المرحلة لديه ذاكرة في أوجها — يحفظ ضعف ما يحفظه الكبير بنفس الجهد.</p>
+    <div class="tw"><table>
+      <thead><tr><th>الجانب</th><th>المنهج المقترح</th></tr></thead>
+      <tbody>
+        <tr><td>الحفظ اليومي</td><td>نصف صفحة إلى صفحة يومياً — بانتظام وبلا انقطاع</td></tr>
+        <tr><td>المراجعة</td><td>مراجعة ما حفظ كل أسبوع قبل إضافة الجديد</td></tr>
+        <tr><td>التجويد</td><td>تصحيح المخارج — اجعله يُصلّي بما حفظ</td></tr>
+        <tr><td>الفهم</td><td>لكل سورة معنى يعرفه — «الكوثر معناها...»</td></tr>
+        <tr><td>الهدف</td><td>إتمام جزء عمّ كاملاً مُتقناً قبل العاشرة</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>رابعاً: المسؤولية الحقيقية — بناء الشخصية المستقلة</h2>
+    <p>في هذه المرحلة يبدأ الطفل يتحمل مسؤوليات حقيقية لها عواقب حقيقية — لا مجرد مهام رمزية. هذا هو جوهر التأديب في المرحلة السبعية الثانية.</p>
+    <div class="tw"><table>
+      <thead><tr><th>المسؤولية</th><th>التفصيل</th><th>العاقبة إن أهمل</th></tr></thead>
+      <tbody>
+        <tr><td>ترتيب غرفته يومياً</td><td>مسؤوليته الكاملة — لا تُرتّبها أنت</td><td>لا يخرج للعب حتى يُرتّبها</td></tr>
+        <tr><td>تحضير حقيبة المدرسة</td><td>هو الذي يتذكر ويحضّر</td><td>يتحمل عاقبة النسيان أمام المعلم</td></tr>
+        <tr><td>إنهاء الواجبات</td><td>وقت محدد قبل الشاشات أو اللعب</td><td>لا استثناء — الترتيب ثابت</td></tr>
+        <tr><td>العناية بشيء يملكه</td><td>دراجة أو كتاب أو نبات</td><td>يرى نتيجة إهماله مباشرة</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>خامساً: الصداقات والأقران — أهم تحدي هذه المرحلة</h2>
+    <div class="hd-box">
+      <div class="qt-tx">«المرء على دين خليله فلْيَنظر أحدكم من يُخالل»</div>
+      <div class="qt-src">رواه أبو داود والترمذي — حسن صحيح</div>
+    </div>
+    <p>في هذه المرحلة يبدأ الأقران يتفوقون على الوالدين في التأثير على سلوك الطفل — هذا طبيعي بيولوجياً. الخطر يأتي حين يكون أقران السوء الأقوى تأثيراً.</p>
+    <ul>
+      <li><strong>اعرف أصدقاءه بالاسم:</strong> «من هو أحمد الذي تذكره دائماً؟» — الاهتمام لا التجسس</li>
+      <li><strong>استضفهم في بيتك:</strong> ترى أخلاقهم وتبني صداقة إيجابية برقابتك</li>
+      <li><strong>وجّه بالحوار لا الأمر:</strong> «ماذا تحب في فلان؟» — تفهمه قبل أن تُقرر</li>
+      <li><strong>وفّر بديلاً اجتماعياً صالحاً:</strong> حلقة تحفيظ، نادٍ رياضي، رفقة مسجد</li>
+      <li><strong>الطرد من الصداقة بحكمة:</strong> إذا رأيت ضرراً واضحاً — لكن بديل جاهز</li>
+    </ul>
+
+    <h2>سادساً: الرياضة والنشاط البدني — واجب شرعي</h2>
+    <p>قال عمر رضي الله عنه: «علِّموا أبناءكم السباحة والرماية وركوب الخيل» [أثر معروف]. في عصرنا: كرة القدم، السباحة، رياضة قتالية، أي نشاط منظم ينمّي الجسد والانضباط.</p>
+    <ul>
+      <li><strong>الفوائد الجسمية:</strong> النمو الصحي، القوة، تفريغ الطاقة</li>
+      <li><strong>الفوائد النفسية:</strong> الثقة بالنفس، تقبّل الهزيمة، العمل الجماعي</li>
+      <li><strong>الفوائد التربوية:</strong> الالتزام بمواعيد، الصبر على التدريب، القيادة</li>
+      <li><strong>الضابط:</strong> لا تطغى على الدراسة والعبادة — جدول متوازن</li>
+    </ul>
+
+    <h2>سابعاً: اكتشاف المواهب وتنميتها</h2>
+    <p>هذه أفضل مرحلة لاكتشاف المواهب قبل أن يُثقّله الضغط الاجتماعي في المراهقة. المهم ألا تفرض موهبتك أنت عليه.</p>
+    <div class="tw"><table>
+      <thead><tr><th>مجال الموهبة</th><th>كيف تكتشفه</th><th>كيف تنمّيه</th></tr></thead>
+      <tbody>
+        <tr><td>الفنون والرسم</td><td>يرسم كثيراً باختياره</td><td>دروس رسم — مشاركة في معارض</td></tr>
+        <tr><td>الكتابة والقراءة</td><td>يُكثر القراءة ويكتب قصصاً</td><td>مكتبة متنوعة + تشجيع على الكتابة</td></tr>
+        <tr><td>الرياضة</td><td>يبرع في رياضة بعينها</td><td>نادٍ متخصص + تدريب منتظم</td></tr>
+        <tr><td>العلوم والتقنية</td><td>فضولي جداً وكثير الأسئلة</td><td>مجموعات علمية — تجارب منزلية</td></tr>
+        <tr><td>القرآن والعلوم الشرعية</td><td>يحفظ بسرعة ويسأل عن المعاني</td><td>حلقة تحفيظ جادة + شيخ متخصص</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>ثامناً: تعليم المال والاقتصاد</h2>
+    <p>هذه أفضل مرحلة لبناء علاقة صحية مع المال قبل أن يصبح مصدر إشكاليات في المراهقة.</p>
+    <ul>
+      <li><strong>مصروف أسبوعي ثابت:</strong> يتعلم الادخار والإنفاق والترتيب الأولوياته</li>
+      <li><strong>الربط بالعمل:</strong> أعمال بيتية اختيارية يُكافأ عليها — الرزق بالجهد</li>
+      <li><strong>الصدقة من مصروفه:</strong> يُخرج منه ما شاء — يتعلم الكرم بإرادته</li>
+      <li><strong>قصص التجار المسلمين:</strong> ابن المبارك، خديجة رضي الله عنها — نماذج</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══ F9: 10-13 ═══ -->
+<div class="ch" id="f9">
+  <div class="ch-hd" data-n="٩"><div class="ch-lb">الفصل التاسع</div><div class="ch-ti">المرحلة السابعة: ١٠ – ١٣ سنة<br><small style="font-size:15px;font-weight:500;opacity:.9;">مرحلة التعليم العميق والاستعداد للبلوغ</small></div></div>
+  <div class="ch-bd">
+
+    <p class="lead">هذه مرحلة «ما قبل العاصفة» — الطفل يقترب من البلوغ وتتشكّل هويته النهائية. ما يُغرس فيها يبقى راسخاً، وما يُهمل فيها يصعب تصحيحه لاحقاً. قال ﷺ: «رفع القلم عن ثلاث... والصبي حتى يبلغ» — فالبلوغ يبدأ التكليف الكامل.</p>
+
+    <h2>أولاً: فهم هذه المرحلة — ما يجري في دماغ الطفل</h2>
+    <p>بين العاشرة والثالثة عشرة يبدأ الدماغ في إفراز هرمونات البلوغ — وهذا يعني:</p>
+    <ul>
+      <li><strong>اهتمام متزايد بالمظهر:</strong> طبيعي — وجّهه لا تُهمله أو تستهزئ به</li>
+      <li><strong>الحاجة للخصوصية:</strong> يريد مساحة خاصة — احترمها مع الرقابة الحكيمة</li>
+      <li><strong>التساؤلات الكبيرة:</strong> من أنا؟ لماذا الإسلام؟ — هذا وعي لا تمرد</li>
+      <li><strong>تأثير الأقران أقوى:</strong> «كلهم يفعلون هذا» — الصحبة الصالحة أهم من أي وقت</li>
+      <li><strong>الطاقة الجسدية والعاطفية:</strong> حوّلها للرياضة والنشاط والعبادة</li>
+    </ul>
+
+    <h2>ثانياً: التعليم الشرعي المنهجي</h2>
+    <p>في هذه المرحلة يجب أن ينتقل من «أحكام الطفل» إلى «أحكام المكلّف» — تعلّم ما سيُحاسَب عليه بعد البلوغ.</p>
+    <div class="tw"><table>
+      <thead><tr><th>المادة الشرعية</th><th>ما يجب أن يتقنه</th><th>الطريقة</th></tr></thead>
+      <tbody>
+        <tr><td><strong>الصلاة</strong></td><td>صحيحة مكتملة الشروط والأركان والواجبات</td><td>اختبره أمامك — صحّح بهدوء</td></tr>
+        <tr><td><strong>الطهارة</strong></td><td>الوضوء والغسل والتيمم — أحكامها كاملة</td><td>كتاب فقه مبسط + تطبيق عملي</td></tr>
+        <tr><td><strong>الصيام</strong></td><td>شرط البلوغ + إعداده لرمضان كاملاً</td><td>ابدأ بيومين أو ثلاثة في رمضان ثم كاملاً</td></tr>
+        <tr><td><strong>الحلال والحرام</strong></td><td>أساسيات: الربا، الكذب، الغيبة، حرمة الزنا</td><td>حوار مباشر وصريح — لا خجل من الأحكام</td></tr>
+        <tr><td><strong>العقيدة</strong></td><td>أركان الإيمان الستة بتفصيل مناسب للسن</td><td>كتاب عقيدة مبسط — مناقشة أسئلته بصدق</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>ثالثاً: الحوار — الأسلوب الأول في هذه المرحلة</h2>
+    <div class="qt-box">
+      <div class="qt-tx">﴿ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ وَجَادِلْهُم بِالَّتِي هِيَ أَحْسَنُ﴾</div>
+      <div class="qt-src">سورة النحل: ١٢٥</div>
+    </div>
+    <p>الطفل في هذه المرحلة يطرح أسئلة دينية حقيقية — وهذا ذكاء وصحو، لا تمرد. كيف تتعامل معها:</p>
+    <div class="tw"><table>
+      <thead><tr><th>السؤال الشائع</th><th>الموقف الخاطئ</th><th>الموقف الصحيح</th></tr></thead>
+      <tbody>
+        <tr><td>«لماذا يجب أن أصلي؟»</td><td>«لأنني قلت لك!» أو «لأن الله سيعاقبك»</td><td>«الصلاة صلتك بالله — دعني أشرح لك لماذا تشعر بالأثر»</td></tr>
+        <tr><td>«لماذا الإسلام وحده الصحيح؟»</td><td>الغضب أو التجاهل</td><td>«سؤال ممتاز — تعال نناقشه بعقل مفتوح»</td></tr>
+        <tr><td>«لماذا يحرم هذا وذاك؟»</td><td>«لأن الله قال فقط» دون تفصيل</td><td>شرح حكمة التحريم بلغة يفهمها</td></tr>
+        <tr><td>«أصدقائي لا يصلون وأحوالهم أحسن»</td><td>«لا تكلمني عن أصدقائك»</td><td>«الدنيا لا تقاس بالراحة فقط — تعال نتكلم»</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>رابعاً: الاستعداد للبلوغ — الحديث الضروري والحكيم</h2>
+    <p>أحد أكبر أخطاء الآباء: الصمت عن موضوع البلوغ حتى يكتشفه الولد من مصادر خاطئة. الإسلام حديث صريح واضح في هذا.</p>
+    <div class="ib">
+      <div class="ib-t">ماذا يجب أن يعرفه قبل البلوغ</div>
+      <p>
+        <strong>للذكر:</strong> التغيرات الجسدية المتوقعة (الصوت، الشعر، الطول) — الاحتلام وأحكام الغسل — أن هذا طبيعي وعلامة خير — غضّ البصر وحكمته<br><br>
+        <strong>للأنثى:</strong> الحيض وأحكامه (ترك الصلاة والصيام وقضاء الصيام) — الاغتسال — الحجاب ووقت وجوبه — أنها أصبحت مُكلَّفة
+      </p>
+    </div>
+    <p>الحديث يكون بين الأب والابن، وبين الأم والابنة — في جو خاص هادئ بلا خجل مبالغ فيه. الإحراج والتجاهل يدفعانه لأصدقاء السوء ليتعلم.</p>
+
+    <h2>خامساً: الهوية الإسلامية في مواجهة ضغط المجتمع</h2>
+    <div class="qt-box">
+      <div class="qt-tx">﴿يَا بُنَيَّ أَقِمِ الصَّلَاةَ وَأْمُرْ بِالْمَعْرُوفِ وَانْهَ عَنِ الْمُنكَرِ وَاصْبِرْ عَلَىٰ مَا أَصَابَكَ إِنَّ ذَٰلِكَ مِنْ عَزْمِ الْأُمُورِ﴾</div>
+      <div class="qt-src">سورة لقمان: ١٧ — وصية لقمان لابنه في سن الاستعداد</div>
+    </div>
+    <p>يبدأ الطفل في هذه المرحلة يشعر بضغط: أصدقاؤه في المدرسة يفعلون أشياء لا يوافقها الإسلام. كيف تُعدّه:</p>
+    <ul>
+      <li><strong>بنِ هويته الإسلامية إيجابياً:</strong> «أنت مسلم وهذا فخر لا قيد» — قبل أن يواجه الضغط</li>
+      <li><strong>عرّفه بنماذج شباب عظيم:</strong> أسامة بن زيد قائداً بسبعة عشر عاماً — ابن عباس عالماً في شبابه</li>
+      <li><strong>علّمه كيف يقول «لا»:</strong> «أنا مش بروح لأن هذا مو حلال» — بثقة لا اعتذار</li>
+      <li><strong>الصداقات الافتراضية:</strong> ابدأ الحوار عن مخاطر الإنترنت ووسائل التواصل</li>
+    </ul>
+
+    <h2>سادساً: العلم الدنيوي والتميز الأكاديمي</h2>
+    <p>قال ﷺ: «طلب العلم فريضة على كل مسلم» — والعلم الدنيوي المباح داخل في هذا بنية النفع للمسلمين.</p>
+    <ul>
+      <li><strong>وجّهه لما يُحبه:</strong> الشغف يُنتج التميز — لا تفرض التخصص</li>
+      <li><strong>اربط العلم بالنية:</strong> «أتعلم الطب لأشفي المسلمين» — النية تُحوّل الدراسة عبادة</li>
+      <li><strong>لا تضغط بالدرجات فقط:</strong> الفهم والتفكير أهم من المعدل</li>
+      <li><strong>اربطه بنماذج مسلمة:</strong> ابن سينا في الطب، الخوارزمي في الرياضيات</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══ F10: 13-16 ═══ -->
+<div class="ch" id="f10">
+  <div class="ch-hd" data-n="١٠"><div class="ch-lb">الفصل العاشر</div><div class="ch-ti">المرحلة الثامنة: ١٣ – ١٦ سنة<br><small style="font-size:15px;font-weight:500;opacity:.9;">مرحلة المصاحبة والمراهقة — «صاحِبْه سبعاً»</small></div></div>
+  <div class="ch-bd">
+
+    <div class="qt-box">
+      <div class="qt-tx">«لاعِبْ ابنك سبعاً، وأدِّبْه سبعاً، وصاحِبْه سبعاً، ثم أَلقِ حبله على غاربه»</div>
+      <div class="qt-src">أثر عن علي رضي الله عنه</div>
+      <div class="qt-sub">السنوات السبع الثالثة (١٤-٢١) هي مرحلة المصاحبة — من السلطة إلى الصداقة</div>
+    </div>
+
+    <p class="lead">المراهقة ليست «مشكلة» يجب تجنّبها — هي مرحلة بناء الهوية النهائية. قال علماء التربية الإسلامية: «التربية الناجحة هي التي تبدأ منذ الصغر، ليس حين يبلغ الطفل سن المراهقة» — فمن أحسن البناء قبلها، مرّت بسلاسة.</p>
+
+    <h2>أولاً: فهم المراهقة — ليست عداوة بل نمو</h2>
+    <p>المراهقة مرحلة انتقال بيولوجي حقيقي — الدماغ يُعاد تنظيمه من جديد. هذا يعني:</p>
+    <div class="tw"><table>
+      <thead><tr><th>ما يحدث في المراهق</th><th>التفسير</th><th>الاستجابة الصحيحة</th></tr></thead>
+      <tbody>
+        <tr><td>الانسحاب والعزلة</td><td>يحتاج مساحة ليُعيد بناء هويته</td><td>احترم المساحة مع الحضور الهادئ</td></tr>
+        <tr><td>التمرد على القواعد</td><td>يختبر حدوده وقدراته</td><td>حدود واضحة مع منطق — لا قمع أعمى</td></tr>
+        <tr><td>التأثر الشديد بالأقران</td><td>بيولوجي — الانتماء للمجموعة غريزة</td><td>وفّر مجموعة صالحة ينتمي لها</td></tr>
+        <tr><td>التساؤلات الوجودية</td><td>نضج عقلي — يبحث عن معنى</td><td>أجب بصدق وعمق — هذا وقته</td></tr>
+        <tr><td>تقلبات المزاج</td><td>هرمونات متغيرة — ليس عناداً</td><td>الصبر + عدم المواجهة في ذروة الانفعال</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>ثانياً: التحول في أسلوب التعامل — من السلطة إلى المصاحبة</h2>
+    <p>أكبر خطأ مع المراهق: استمرار أسلوب مرحلة الطفولة (الأمر والنهي المباشر). المراهق الذي يُعامَل كطفل يتمرد — والذي يُعامَل كبالغ يُقبل التوجيه.</p>
+    <div class="cmp">
+      <div class="cw">
+        <div class="cl">✗ ما يُفسد العلاقة</div>
+        <div class="ci">الأوامر المباشرة بلا نقاش</div>
+        <div class="ci">السخرية من أفكاره ومشاعره</div>
+        <div class="ci">الاطلاع على أسراره دون إذن</div>
+        <div class="ci">المقارنة بأقرانه أو إخوته</div>
+        <div class="ci">الغضب على كل خطأ</div>
+        <div class="ci">إهمال وقته وهمومه</div>
+      </div>
+      <div class="cr">
+        <div class="cl">✓ ما يبني الثقة والانفتاح</div>
+        <div class="ci">الحوار والنقاش وسماع رأيه</div>
+        <div class="ci">احترام أسراره وخصوصيته</div>
+        <div class="ci">منحه قدراً من الاستقلالية</div>
+        <div class="ci">الإشراك في قرارات الأسرة</div>
+        <div class="ci">الاعتراف بأخطائك أمامه</div>
+        <div class="ci">وقت خاص منتظم معه</div>
+      </div>
+    </div>
+
+    <h2>ثالثاً: المصاحبة العملية — كيف تكون صديق ابنك</h2>
+    <p>«صاحبه سبعاً» لا يعني فقدان دور الأب — بل يعني إضافة دور الصديق مع الحفاظ على دور المربي. النبي ﷺ كان صاحباً لأصحابه ومربياً لهم في نفس الوقت.</p>
+    <ul>
+      <li><strong>اصطحبه إلى أنشطتك:</strong> العمل، الجمعة، السفر — يرى عالم الكبار</li>
+      <li><strong>اشترك في اهتماماته:</strong> اسأله عن اللعبة التي يُحبها، الرياضة، الكتاب — بصدق لا مجاملة</li>
+      <li><strong>شاركه بمشكلاتك أحياناً:</strong> ليس الخاصة جداً — لكن «واجهت موقفاً صعباً في العمل» — يشعر أنك تثق به</li>
+      <li><strong>رحلات ثنائية:</strong> سفرة أو نزهة أو نشاط هو وأنت فقط — تُبنى فيها أعمق العلاقات</li>
+      <li><strong>كن الملجأ لا المحقق:</strong> حين يخطئ ويأتيك — كن أول من يحتويه لا أول من يعاقبه</li>
+    </ul>
+
+    <h2>رابعاً: تعزيز الهوية الإسلامية في مواجهة ضغوط العصر</h2>
+    <div class="hd-box">
+      <div class="qt-tx">«ولَّى رسول الله ﷺ أسامةَ بن زيد على جيش فيه أبو بكر وعمر، وكان ابن سبعة عشر عاماً»</div>
+      <div class="qt-src">رواه البخاري ومسلم — أسامة نموذج الشاب المسلم الواثق بنفسه</div>
+    </div>
+    <p>التحديات التي يواجهها المراهق المسلم اليوم:</p>
+    <div class="tw"><table>
+      <thead><tr><th>التحدي</th><th>الأثر</th><th>كيف تواجهه معه</th></tr></thead>
+      <tbody>
+        <tr><td>وسائل التواصل والمحتوى الحرام</td><td>إدمان وتشوّه في النظرة للدين والجنس</td><td>حوار مفتوح + برامج رقابة + بديل ممتع</td></tr>
+        <tr><td>الأصدقاء غير الملتزمين</td><td>ضغط للمشاركة في الحرام</td><td>مجموعة إسلامية بديلة + تعزيز هويته</td></tr>
+        <tr><td>أسئلة عن الإسلام من المجتمع</td><td>حيرة وربما شك</td><td>ادفعه للعلماء والمصادر الصحيحة — أجب أنت بصدق</td></tr>
+        <tr><td>الجنس الآخر والانجذاب</td><td>علاقات محرمة أو قمع مُضر</td><td>حوار صريح + تعليم الأحكام + الزواج المبكر إن تيسّر</td></tr>
+        <tr><td>الهوية — «من أنا؟»</td><td>ضياع أو تبنّي هويات دخيلة</td><td>تعزيز الانتماء الإسلامي كمصدر فخر واعتزاز</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>خامساً: الشاشات ووسائل التواصل — أكبر تحدي تربوي العصر</h2>
+    <p>المراهق يقضي في المتوسط ٧-٩ ساعات يومياً أمام الشاشات. هذا يُنافس النوم والدراسة والعلاقات الحقيقية. منهج التعامل:</p>
+    <div class="tw"><table>
+      <thead><tr><th>المرحلة</th><th>الإجراء</th><th>الحكمة</th></tr></thead>
+      <tbody>
+        <tr><td>قبل المراهقة (٧-١٢)</td><td>رقابة كاملة + وقت محدد</td><td>الدماغ لا يزال قابلاً للتشكيل</td></tr>
+        <tr><td>المراهقة المبكرة (١٣-١٤)</td><td>اتفاق مكتوب + مراقبة جزئية</td><td>بناء الثقة والمسؤولية تدريجياً</td></tr>
+        <tr><td>المراهقة (١٥-١٦)</td><td>توجيه وحوار لا رقابة فقط</td><td>المراهق يجب أن يبني ضبط النفس من الداخل</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><strong>ضع الشاشات في الأماكن العامة:</strong> لا جوال في الغرفة ليلاً — قاعدة ثابتة</li>
+      <li><strong>استخدم التقنية معه:</strong> شاهدوا معاً، ناقشوا — لا تتركه وحيداً</li>
+      <li><strong>عرّفه بالمحتوى الإسلامي الجيد:</strong> علماء، قنوات تعليمية، محتوى هادف</li>
+    </ul>
+
+    <h2>سادساً: الصلاة والعبادة في مرحلة المراهقة</h2>
+    <p>المراهق الذي تربّى على الصلاة قبلاً، يمر أحياناً بمرحلة تقصير. كيف تتعامل:</p>
+    <div class="step"><div class="sn">١</div><div class="sb"><strong>لا تُحوّل الصلاة إلى معركة:</strong> إذا أصبحت المعركة الوحيدة فستخسر — اختر معاركك</div></div>
+    <div class="step"><div class="sn">٢</div><div class="sb"><strong>صلّ معه لا وراءه:</strong> «يا فلان قوم نصلي» — الجماعة والمصاحبة أقوى من الأمر</div></div>
+    <div class="step"><div class="sn">٣</div><div class="sb"><strong>اربطه بتجارب روحية:</strong> العمرة، المسجد النبوي، رمضان — يجدّد الإيمان</div></div>
+    <div class="step"><div class="sn">٤</div><div class="sb"><strong>ربط الصلاة بالإجابة:</strong> حين يمر بضائقة — «ادعُ الله في سجودك» — يُجرّب فيرى الأثر</div></div>
+    <div class="step"><div class="sn">٥</div><div class="sb"><strong>الدعاء له لا عليه:</strong> أكثر الدعاء له في سجودك — «اللهم ثبّت فلاناً على الصلاة»</div></div>
+
+    <h2>سابعاً: تعليم المسؤولية والاستقلالية — الإعداد للحياة</h2>
+    <p>ولَّى النبي ﷺ أسامة بن زيد جيشاً بسبعة عشر عاماً. هذا يدل أن الإسلام يُعدّ الشاب للمسؤولية مبكراً — لا يُطيل مرحلة الطفولة الاتكالية.</p>
+    <ul>
+      <li><strong>أشركه في قرارات الأسرة:</strong> «ماذا تظن؟» — رأيه له وزن حقيقي</li>
+      <li><strong>أعطه ميزانية يديرها:</strong> مصروف شهري يُنظّم منه مصاريفه كاملاً</li>
+      <li><strong>كلّفه بمهام خارجية:</strong> يذهب وحده لقضاء أمر عائلي — يبني الثقة</li>
+      <li><strong>دعه يتحمل عاقبة قراراته:</strong> لا تُنقذه من كل موقف — التجربة معلمة</li>
+      <li><strong>خطط معه لمستقبله:</strong> ما يريد أن يكون — ساعده يُوجّه طاقاته</li>
+    </ul>
+
+    <h2>ثامناً: العلاقة مع الجنس الآخر — حوار ضروري</h2>
+    <p>أكثر ما يتجنبه الآباء — وهو أكثر ما يحتاجه الأبناء. الصمت يدفعه لمصادر خاطئة.</p>
+    <div class="tw"><table>
+      <thead><tr><th>الموضوع</th><th>ما يجب أن يعرفه</th></tr></thead>
+      <tbody>
+        <tr><td>الجاذبية الطبيعية</td><td>هذا الإحساس طبيعي — الله خلقه لحكمة — لكن له ضوابط</td></tr>
+        <tr><td>غضّ البصر</td><td>حكمته وأثره — «إنه يُطفئ النار» — تجربة عملية</td></tr>
+        <tr><td>الخلوة والحدود</td><td>لماذا تحريمها — حكمة الحدود التي تحفظ لا تقيّد</td></tr>
+        <tr><td>وسائل التواصل</td><td>المحادثات مع الجنس الآخر — أين تبدأ الإشكالية</td></tr>
+        <tr><td>الزواج</td><td>هو الحل الشرعي — ابدأ التفكير فيه كهدف لا هوس</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>تاسعاً: كيف تنجح إذا وقع في خطأ؟</h2>
+    <p>المراهق سيُخطئ — هذا حتمي. الفارق بين المربي الناجح والفاشل هو استجابته للخطأ.</p>
+    <div class="ib">
+      <div class="ib-t">قاعدة «الباب المفتوح» — الأهم في تربية المراهق</div>
+      <p>أهم شيء تحقّقه في هذه المرحلة: أن يعرف ابنك أنك ستظل تحبه حين يُخطئ، وأنه يستطيع أن يأتيك بصدق حين يقع في مشكلة. هذا لا يعني موافقتك على الخطأ — بل يعني أن يختار الاستشارة بدل الهروب. المراهق الذي يهرب من أبيه يجد السوء في الشارع.</p>
+    </div>
+    <div class="step"><div class="sn">١</div><div class="sb"><strong>استمع أولاً كاملاً:</strong> لا تقاطع — احتوِه ثم ناقش</div></div>
+    <div class="step"><div class="sn">٢</div><div class="sb"><strong>افصل بين الشخص والفعل:</strong> «أنت عزيز عليّ — لكن هذا الفعل خطأ»</div></div>
+    <div class="step"><div class="sn">٣</div><div class="sb"><strong>لا تُعلن خطأه للجميع:</strong> أسراره محترمة — وهذا يبني الثقة</div></div>
+    <div class="step"><div class="sn">٤</div><div class="sb"><strong>ذكّره بالتوبة:</strong> «الله يُحب التوابين — هذا الخطأ يمكن التصحيح منه»</div></div>
+    <div class="step"><div class="sn">٥</div><div class="sb"><strong>ساعده عملياً:</strong> ابحث معه عن حل — لا تتركه وحيداً مع الخطأ</div></div>
+  </div>
+</div>
+
+
+  <div class="ch-bd">
+    <p class="lead">خصّص علوان الجزء الثاني كاملاً لـ «المسؤوليات الكبرى لدى المربين» — سبعة محاور تسير أفقياً عبر كل المراحل.</p>
+
+    <h2>العمود الأول — التربية الإيمانية</h2>
+    <p>قال علوان: «تعني ربط الولد منذ تعقّله بأصول الإيمان، وتعويده على الإتيان بأركان الإسلام، وتعليمه من حين تمييزه مبادئ الشريعة».</p>
+    <div class="tw"><table>
+      <thead><tr><th>المرحلة</th><th>التطبيق</th><th>الأداة</th></tr></thead>
+      <tbody>
+        <tr><td>الولادة – سنة</td><td>الأذان، القرآن المسموع</td><td>التلاوة اليومية</td></tr>
+        <tr><td>١ – ٢ سنة</td><td>بسم الله والحمد لله في كل فرصة</td><td>التكرار المبهج</td></tr>
+        <tr><td>٢ – ٣ سنوات</td><td>أسماء الله مربوطة بالحواس</td><td>ربط التجربة بالاسم</td></tr>
+        <tr><td>٣ – ٥ سنوات</td><td>قصص الأنبياء وتحبيب الصلاة</td><td>القصة والقدوة</td></tr>
+        <tr><td>٥ – ٧ سنوات</td><td>الصلاة والقرآن والضمير</td><td>التعليم العملي</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>العمود الثاني — التربية الأخلاقية</h2>
+    <div class="hd-box">
+      <div class="qt-tx">«إنما بعثت لأتمم مكارم الأخلاق»</div>
+      <div class="qt-src">رواه أحمد وصحّحه الألباني</div>
+    </div>
+    <div class="src-box">
+      <p>قال الغزالي: «الصبي مهما أُهمل في ابتداء نشوئه خرج في الأغلب رديء الأخلاق كذّاباً حسوداً سروقاً نمّاماً لحوحاً ذا فضول وكياد، وإنما يُحفَظ عن جميع ذلك بحسن التأديب»</p>
+      <div class="src-lbl">— الغزالي، إحياء علوم الدين — نص حرفي</div>
+    </div>
+
+    <h2>العمود الثالث — التربية الجسمية</h2>
+    <div class="hd-box">
+      <div class="qt-tx">«المؤمن القوي خير وأحب إلى الله من المؤمن الضعيف، وفي كلٍّ خير»</div>
+      <div class="qt-src">رواه مسلم</div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>الجانب</th><th>التطبيق</th></tr></thead>
+      <tbody>
+        <tr><td>التغذية</td><td>حلال طيب — قال ابن القيم: «للغذاء أثر في الطبع» — لا إفراط</td></tr>
+        <tr><td>النوم</td><td>٩-١١ ساعة + قيلولة — بناء الدماغ أثناء النوم</td></tr>
+        <tr><td>الحركة</td><td>لعب خارجي ساعة يومياً — ضرورة بيولوجية</td></tr>
+        <tr><td>النظافة</td><td>«الطهور شطر الإيمان» — كعبادة لا مجرد عادة</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>العمود الرابع — التربية العقلية</h2>
+    <div class="src-box">
+      <p>قال الغزالي: «من اتفق له في الصبا أن يُربَّى على أدب الشريعة ثم ينظر في كتب الأخلاق حتى تتأكد الآداب بالبراهين، ثم ينظر في الحساب والهندسة حتى يتعود صدق القول وصحة البرهان — فهو السعيد الكامل»</p>
+      <div class="src-lbl">— الغزالي، إحياء علوم الدين</div>
+    </div>
+    <ul>
+      <li><strong>الفضول:</strong> كل سؤال يطرحه ذكاء يحتاج توجيهاً — لا تُطفئه</li>
+      <li><strong>التفكير:</strong> «لماذا تظن ذلك؟» بدل إعطاء الإجابة مباشرة</li>
+      <li><strong>القراءة:</strong> ١٥ دقيقة من القصص يومياً</li>
+      <li><strong>التأمل:</strong> انظر معه للسماء وسأله: «من صنع هذا؟»</li>
+    </ul>
+
+    <h2>العمود الخامس — التربية النفسية</h2>
+    <div class="tw"><table>
+      <thead><tr><th>الاحتياج</th><th>كيف تلبّيه</th></tr></thead>
+      <tbody>
+        <tr><td>الأمان</td><td>حضور ثابت وردود متوقعة</td></tr>
+        <tr><td>الحب</td><td>عناق يومي + «أحبك» باسمه</td></tr>
+        <tr><td>الانتماء</td><td>«أنت من هذا البيت ومن هذا الدين»</td></tr>
+        <tr><td>الكفاءة</td><td>دعه يحاول ويتقن ولو ببطء</td></tr>
+        <tr><td>الاحترام</td><td>لا إحراج أمام الناس أبداً</td></tr>
+        <tr><td>الاستقلالية</td><td>خيارات صغيرة يومية</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>العمود السادس — التربية الاجتماعية</h2>
+    <div class="hd-box">
+      <div class="qt-tx">«اتقوا الله واعدلوا بين أولادكم»</div>
+      <div class="qt-src">رواه البخاري ومسلم — والعدل يشمل القُبَل والمدح والعطاء</div>
+    </div>
+    <ul>
+      <li>السلام على الصغير والكبير — «يُسلِّم الصغير على الكبير» [البخاري]</li>
+      <li>صلة الرحم — «من أحب أن يُبسط له في رزقه فلْيصِلْ رحمه» [متفق]</li>
+      <li>التصدق بيده ولو بقليل — يرى أثر عطائه مباشرة</li>
+    </ul>
+
+    <h2>العمود السابع — التربية الوقائية</h2>
+    <div class="hd-box">
+      <div class="qt-tx">«وفرّقوا بينهم في المضاجع»</div>
+      <div class="qt-src">رواه أبو داود وصحّحه الألباني</div>
+    </div>
+    <ul>
+      <li>التفريق في المضاجع — تعويد على الخصوصية</li>
+      <li>أطرق الباب أمامه — يتعلم آداب الاستئذان</li>
+      <li>«لا أحد يلمس جسمك بدون إذنك» — حماية من التحرش</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══ METHODS ═══ -->
+<div class="ch" id="methods">
+  <div class="ch-hd" data-n="✦"><div class="ch-lb">ملحق: وسائل التربية</div><div class="ch-ti">وسائل التربية الفعّالة — من المصادر</div></div>
+  <div class="ch-bd">
+
+    <h2>أولاً — القدوة</h2>
+    <div class="qt-box">
+      <div class="qt-tx">﴿لَقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ﴾</div>
+      <div class="qt-src">سورة الأحزاب: ٢١</div>
+    </div>
+    <div class="ib"><div class="ib-t">قاعدة القدوة الذهبية</div><p>لا تطلب سلوكاً لا تمارسه أنت. إذا أردته صادقاً فكن صادقاً. إذا أردته مصلياً فصلّ أمامه. الطفل يتعلم ما يرى — وما يسمع مجرد كلمات.</p></div>
+
+    <h2>ثانياً — العادة والتعويد</h2>
+    <div class="hd-box">
+      <div class="qt-tx">«أحب الأعمال إلى الله أدومها وإن قلّ»</div>
+      <div class="qt-src">رواه البخاري ومسلم</div>
+    </div>
+    <div class="src-box">
+      <p>قال الغزالي: «من أُعين على التعويد في الصغر كان التعويد أيسر عليه، ومن أُهمل في صغره كان التعويد عليه بعد الكبر أعسر»</p>
+      <div class="src-lbl">— الغزالي، إحياء علوم الدين</div>
+    </div>
+
+    <h3>لماذا العادة أقوى من التعليم؟ — للمبتدئ</h3>
+    <p>العادة هي سلوك تحوّل إلى استجابة تلقائية لا تحتاج تفكيراً. حين يقول الطفل «بسم الله» قبل الأكل تلقائياً — هذا معناه أن العادة استقرت. والطفل الصغير يبني عاداته أسرع بكثير من الكبير لأن دماغه في طور البناء. لهذا قال الغزالي: التعويد في الصغر أيسر — وتجربة أي معلم تُؤكد هذا.</p>
+
+    <div class="step"><div class="sn">١</div><div class="sb"><strong>عادة واحدة في وقت واحد:</strong> لا تبنِ خمس عادات معاً — حدّد عادة شهر يناير، وعادة فبراير، وهكذا. التشتت يُفشل الجميع.</div></div>
+    <div class="step"><div class="sn">٢</div><div class="sb"><strong>٢١ يوماً للتأسيس:</strong> الدماغ يحتاج ٣ أسابيع من التكرار اليومي ليحوّل السلوك لعادة تلقائية — إذا انقطعت في الأسبوع الثاني ابدأ من الصفر.</div></div>
+    <div class="step"><div class="sn">٣</div><div class="sb"><strong>ابدأ ممتعاً:</strong> اجعل الأسبوع الأول من العادة الجديدة مبهجاً وممتعاً — الارتباط الإيجابي الأول يُسهّل الاستمرار كثيراً.</div></div>
+    <div class="step"><div class="sn">٤</div><div class="sb"><strong>التذكير بهدوء لا توبيخ:</strong> إذا نسي قل: «حبيبي، ماذا نقول قبل الأكل؟» بنبرة تذكير طيب — لا بنبرة تعنيف. التوبيخ يُعلّم الخوف لا العادة.</div></div>
+    <div class="step"><div class="sn">٥</div><div class="sb"><strong>احتفل بالاستمرار:</strong> «ماشاء الله! قلت بسم الله كل أيام هذا الأسبوع» — إعلانه أمام أمه أو جدته يُرسّخه أكثر من أي عقوبة.</div></div>
+
+    <h2>ثالثاً — التعزيز الإيجابي</h2>
+    <div class="src-box">
+      <p>«مهما ظهر من الصبي خلق جميل وفعل محمود فينبغي أن يُكرَم عليه ويُجازى بما يفرح به ويُمدح بين أظهر الناس»</p>
+      <div class="src-lbl">— الغزالي، إحياء علوم الدين — نص حرفي</div>
+    </div>
+
+    <h3>لماذا التعزيز يعمل؟ — للمبتدئ</h3>
+    <p>الدماغ يُصدر هرمون الدوبامين عند كل إنجاز يُمدح عليه — هذا الهرمون يُعطي شعوراً بالسعادة ويجعل الدماغ يريد تكرار السلوك الذي أنتجه. الطفل لا يفكر بهذا بوعي لكن دماغه مبرمج هكذا. لذلك المديح الصحيح <strong>يُرسّخ السلوك الحسن أكثر مما يُرسّخه الأمر والنهي</strong>.</p>
+
+    <h3>المديح الصحيح — الفرق بين المديح المفيد والمديح المضر</h3>
+    <div class="ib">
+      <div class="ib-t">مديح مفيد مقابل مديح مضر</div>
+      <p>❌ «أنت ذكي جداً» — يجعله يخشى التجربة حين قد يفشل<br>
+      ✓ «أنت جربت وأكملت — ماشاء الله» — يُعلّمه أن الجهد هو مصدر الإنجاز<br><br>
+      ❌ «ممتاز» المجردة — فارغة من المعنى<br>
+      ✓ «ماشاء الله، أكلت بيمينك وقلت بسم الله» — تُحدد السلوك بالضبط</p>
+    </div>
+
+    <div class="tw"><table>
+      <thead><tr><th>نوع التعزيز</th><th>مثال عملي</th><th>متى يُستخدم</th></tr></thead>
+      <tbody>
+        <tr><td><strong>اللفظي — الأقوى</strong></td><td>«ماشاء الله، أنت صادق وقلت الحقيقة»</td><td>فوراً بعد السلوك — حدّد السلوك بالاسم</td></tr>
+        <tr><td><strong>الجسدي</strong></td><td>عناق دافئ، تقبيل، ربتة على الكتف</td><td>يومي — لا مشروط بإنجاز فقط</td></tr>
+        <tr><td><strong>الاجتماعي — الغزالي</strong></td><td>امدحه أمام جدّه أو خاله</td><td>«بين أظهر الناس» — أعمق تأثير</td></tr>
+        <tr><td><strong>الروحي — الأعمق</strong></td><td>«الله يحبك لأنك صادق»</td><td>يربط الخير بمحبة الله لا بمكافأة الوالد</td></tr>
+        <tr><td><strong>المادي — بحذر</strong></td><td>هدية رمزية في المناسبات</td><td>ليس كل مرة — يُفسد الدافع الداخلي</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>رابعاً — ضوابط التأديب — تدرج الغزالي</h2>
+    <div class="src-box">
+      <p>«التدرج في تأديب الطفل: أولاً التغافل في المرة الأولى، ثانياً المعاتبة سرّاً، ثالثاً الهجر والإعراض، رابعاً الضرب الخفيف — وليحذر أن يُكثر الضرب ويُديمه فإنه يُهوّن على الولد»</p>
+      <div class="src-lbl">— الغزالي، إحياء علوم الدين، رياضة الصبيان</div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>الدرجة</th><th>متى</th><th>القيد</th></tr></thead>
+      <tbody>
+        <tr><td>التغافل</td><td>المرة الأولى</td><td>يحفظ الطفل من الجسارة</td></tr>
+        <tr><td>المعاتبة السرية</td><td>عند التكرار</td><td>لا إحراج أمام الناس</td></tr>
+        <tr><td>الحرمان الزمني</td><td>بديل عصري فعّال</td><td>«اجلس وحدك ٣ دقائق»</td></tr>
+        <tr><td>الضرب الخفيف</td><td>آخر الوسائل فقط</td><td>«نهى ﷺ عن ضرب الوجه» [أبو داود]</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ═══ PARENTS ═══ -->
+<div class="ch" id="parents">
+  <div class="ch-hd" data-n="✦"><div class="ch-lb">ملحق: دور الوالدين</div><div class="ch-ti">دور الوالدين والبيئة الأسرية</div></div>
+  <div class="ch-bd">
+
+    <h2>أولاً: دور الأم</h2>
+    <div class="src-box">
+      <p>قال الغزالي: «لا يُستعمل في حضانته وإرضاعه إلا امرأة صالحة متدينة تأكل الحلال»</p>
+      <div class="src-lbl">— الغزالي، إحياء علوم الدين</div>
+    </div>
+
+    <h3>لماذا الأم بالذات لا تُعوَّض؟</h3>
+    <p>ليس تقليلاً من دور غيرها، لكن لأن الطفل في السنوات الأولى يبني «الأمان الأساسي» بناءً على شخص واحد مستقر يستجيب له باستمرار. هذا ما يُسمى بـ «الارتباط الأمومي» — وهو الأساس الذي يُحدد لاحقاً كيف سيثق الطفل بالله وبالناس. المربية والجدة والشاشة لا تُعطي هذا الارتباط لأنها لا تستجيب بنفس الطريقة الحسية الدافئة المستمرة.</p>
+    <ul>
+      <li>مصدر الأمان الأول الذي لا يُعوَّض — لا مربية ولا شاشة</li>
+      <li>قال ابن القيم: للمرضعة أثر في طبع الطفل — فالأم الصالحة الأولى</li>
+      <li>نفسيتها تنعكس مباشرة على الطفل — الأم المجهدة القلقة تُولّد أطفالاً قلقين</li>
+      <li>صوتها ودفء جسدها هي أول بيئة يعيشها الطفل في الرحم — ويستمر هذا بعد الولادة</li>
+    </ul>
+    <div class="ib"><div class="ib-t">للآباء — الاستثمار في الأم استثمار في الأبناء</div><p>الأب الذي يُخفّف عن زوجته ويُساعدها في رعاية الطفل يُربّي أبناءه بالتبعية. الأم المستريحة النفسية تُعطي أكثر. «خيركم خيركم لأهله» [الترمذي] — وأهله تشمل زوجته أماً لأطفاله.</p></div>
+
+    <h2>ثانياً: دور الأب</h2>
+    <div class="hd-box">
+      <div class="qt-tx">«الرجل راعٍ في أهله ومسؤول عن رعيته»</div>
+      <div class="qt-src">رواه البخاري ومسلم</div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>الدور</th><th>النموذج النبوي</th></tr></thead>
+      <tbody>
+        <tr><td>القدوة في الصلاة</td><td>ابن عباس تعلّمها بمراقبة النبي ﷺ [البخاري]</td></tr>
+        <tr><td>الوقت الحقيقي</td><td>النبي ﷺ ركب للحسن والحسين [النسائي]</td></tr>
+        <tr><td>الدعاء بالاسم</td><td>«اللهم فقّه ابن عباس في الدين» [البخاري]</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>ثالثاً: البيئة الأسرية — كيف تُشكّل الطفل بلا كلام</h2>
+
+    <div class="src-box">
+      <p>«ويُحفَظ عن الصبيان الذين عُوِّدوا التنعم والرفاهية ولبس الثياب الفاخرة، وعن مخالطة كل من يُسمعه ما يُرغّبه فيه. فإن الصبي مهما أُهمل في ابتداء نشوئه خرج في الأغلب رديء الأخلاق كذّاباً حسوداً سروقاً نمّاماً لحوحاً ذا فضول وكياد ومجانة، وإنما يُحفَظ عن جميع ذلك بحسن التأديب»</p>
+      <div class="src-lbl">— الغزالي، إحياء علوم الدين، رياضة الصبيان — نص حرفي كامل</div>
+    </div>
+
+    <h3>ماذا يعني هذا النص بالضبط؟</h3>
+    <p>الغزالي يقول بوضوح: <strong>الإهمال وحده — حتى بلا تعليم السوء — يُنتج طفلاً سيئ الخلق</strong>. لأن الطفل لا يتربى في فراغ، هو يمتص كل ما حوله كالإسفنجة. إذا لم تملأ البيئة بالخير، ملأها الشر تلقائياً من خلال الأصدقاء، والشاشات، والأحاديث المسموعة، والمشاهد اليومية.</p>
+    <p>المعنى التطبيقي: <strong>لا يكفي أن تُعلّم طفلك الخير إذا كانت بيئته تُعلّمه غيره</strong>. التربية بالبيئة تعمل ٢٤ ساعة حتى وأنت نائم.</p>
+
+    <h3>عناصر البيئة الأسرية — والأثر الحقيقي لكل عنصر</h3>
+    <div class="tw"><table>
+      <thead><tr><th>عنصر البيئة</th><th>التطبيق</th><th>لماذا يؤثر؟</th></tr></thead>
+      <tbody>
+        <tr><td><strong>القرآن مسموع يومياً</strong></td><td>تلاوة ولو ربع ساعة في البيت</td><td>الطفل يألف الكلام الإلهي ويُحبه دون أن يُدرّس — البيئة الصوتية تُشكّل الذوق</td></tr>
+        <tr><td><strong>الصلاة الجماعية</strong></td><td>جماعة البيت ولو ركعتان</td><td>يرى الصلاة جزءاً طبيعياً من حياة البيت لا عبئاً مفروضاً</td></tr>
+        <tr><td><strong>اللسان الطيب</strong></td><td>لا سب ولا شتم ولا غيبة أمامه</td><td>الغزالي: «خرج في الأغلب كذاباً نمّاماً» — ما يسمعه يُصبح لغته</td></tr>
+        <tr><td><strong>الأصدقاء الصالحون</strong></td><td>اختَر من يزور بيتك ومن يلعب معه</td><td>«الجليس الصالح يُعلّم دون أن يقصد» — قرناء السوء أخطر من التلفاز</td></tr>
+        <tr><td><strong>الكتاب والقصة</strong></td><td>مكتبة طفل ولو بسيطة</td><td>بيت فيه كتب ينشأ فيه أطفال يُحبون القراءة — البيئة تُنشئ العادة</td></tr>
+        <tr><td><strong>ضبط الشاشات</strong></td><td>لا تلفاز في كل غرفة — ولا جوال في وجهه</td><td>الغزالي: «يُحفَظ عن كل من يُسمعه ما يُرغّبه فيه» — الشاشة تفعل هذا بالضبط</td></tr>
+        <tr><td><strong>الهدوء الأسري</strong></td><td>لا خلافات حادة أمامه — الجو الأسري هادئ</td><td>الطفل يعيش الجو العاطفي للبيت — القلق يسري كالعدوى</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="ib">
+      <div class="ib-t">مثال عملي — البيئة تعمل بدون تعليم صريح</div>
+      <p>طفل نشأ في بيت يُصلى فيه الفجر يومياً، ويُسمع فيه القرآن، ويتحدث فيه أهله بأدب — سيكبر محباً للصلاة والقرآن حتى لو لم يُلزَم بهما رسمياً. وطفل آخر نشأ في بيت يُعاش فيه السهر والصخب والشاشات المفتوحة — سيُصارع طوال حياته للالتزام بالصلاة المبكرة حتى لو تعلّمها. البيئة تُبرمج قبل التعليم.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ F11 ═══ -->
+<div class="ch" id="f11">
+  <div class="ch-hd" data-n="١١"><div class="ch-lb">الفصل الحادي عشر</div><div class="ch-ti">أخطاء التربية الشائعة وعلاجها</div></div>
+  <div class="ch-bd">
+    <p class="lead">قال علوان: «أسباب الانحراف عند الأولاد كثيرة وأكثرها يعود إلى الوالدين — إما بالتقصير أو المبالغة أو التناقض».</p>
+
+    <h2>أولاً: الأخطاء العاطفية</h2>
+    <div class="tw"><table>
+      <thead><tr><th>الخطأ</th><th>أثره</th><th>الصواب</th></tr></thead>
+      <tbody>
+        <tr><td>الإهمال العاطفي</td><td>يبحث عن الحب في غير مكانه</td><td>المحبة المُعبَّر عنها ≠ الدلال</td></tr>
+        <tr><td>الانفجار الغضبي أمامه</td><td>يُقلّده — الغضب سلوك مكتسب</td><td>«أنا غاضب، سأهدأ ثم نتكلم»</td></tr>
+        <tr><td>التهديد بالهجر</td><td>صدمة عاطفية مزمنة</td><td>احتج على السلوك لا على شخصه</td></tr>
+        <tr><td>المقارنة بأخيه</td><td>غيرة وحقد ونقص في التقدير الذاتي</td><td>«أنت مميز بطريقتك»</td></tr>
+        <tr><td>الإحراج أمام الناس</td><td>خجل مزمن أو عدوانية دفاعية</td><td>قال الغزالي: «يُعاتَب سرّاً»</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>ثانياً: الأخطاء الدينية</h2>
+    <div class="tw"><table>
+      <thead><tr><th>الخطأ</th><th>الصواب</th></tr></thead>
+      <tbody>
+        <tr><td>ربط الله بالعقوبة فقط</td><td>أسّس صورة الله المحب الرحيم أولاً</td></tr>
+        <tr><td>الإلزام قبل الاستعداد</td><td>التدرج — لكل مرحلة ما يناسبها</td></tr>
+        <tr><td>الكذب باسم الدين</td><td>لا تستخدم «الله» لتحقيق غرض دنيوي</td></tr>
+        <tr><td>الشكليات دون الروح</td><td>علّمه «لماذا» قبل «كيف»</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>ثالثاً: أخطاء أخرى</h2>
+    <ul>
+      <li><strong>الاستعجال:</strong> التربية استثمار ١٨ سنة — لا نتيجة فورية</li>
+      <li><strong>التركيز على العيوب:</strong> الإكثار من «لا» يُحطم الثقة بالنفس</li>
+      <li><strong>الحماية الزائدة:</strong> يكبر هشاً لا يتحمل النكسات</li>
+      <li><strong>الكذب الاجتماعي:</strong> «قل أبوك مش موجود» — يُعلّمه المنافقة</li>
+    </ul>
+
+    <div class="ib"><div class="ib-t">قاعدة المربي الواعي</div><p>لا آباء مثاليون — لكن يوجد آباء واعون. الوعي بالخطأ نصف الحل. والتغيير يبدأ بتغيير المربي قبل الطفل — هذا ما اتفقت عليه المصادر الستة.</p></div>
+  </div>
+</div>
+
+<!-- ═══ F12 ═══ -->
+<div class="ch" id="f12">
+  <div class="ch-hd" data-n="١٢"><div class="ch-lb">الفصل الثاني عشر</div><div class="ch-ti">الخطة العملية — جداول ومتابعة</div></div>
+  <div class="ch-bd">
+
+    <h2>أولاً: خريطة التقدم للسنوات السبع</h2>
+    <div class="tw"><table>
+      <thead><tr><th>السن</th><th>الهدف الأساسي</th><th>علامة النجاح</th></tr></thead>
+      <tbody>
+        <tr><td><strong>٠ – ١</strong></td><td>الأمان العاطفي + سنن الفطرة</td><td>يهدأ عند الاحتضان، يبتسم بسهولة</td></tr>
+        <tr><td><strong>١ – ٢</strong></td><td>اللغة الإيمانية — بسم الله والحمد لله</td><td>يقولها تلقائياً</td></tr>
+        <tr><td><strong>٢ – ٣</strong></td><td>تقبّل «لا» والحدود</td><td>يتحمل الرفض دون انهيار</td></tr>
+        <tr><td><strong>٣ – ٤</strong></td><td>التوحيد المبسط</td><td>يُجيب «من خلقك؟» بـ «الله»</td></tr>
+        <tr><td><strong>٤ – ٥</strong></td><td>الأخلاق والقصة</td><td>يعتذر من تلقاء نفسه أحياناً</td></tr>
+        <tr><td><strong>٥ – ٦</strong></td><td>الصلاة بالمحاكاة + سور قرآنية</td><td>يصلي معك بشكل منتظم</td></tr>
+        <tr><td><strong>٦ – ٧</strong></td><td>الضمير والمسؤولية</td><td>يعترف بخطئه بدون إجبار</td></tr>
+        <tr><td><strong>٧ – ١٠</strong></td><td>الصلاة الإلزامية + القرآن المنهجي</td><td>لا يفوّت صلاة — يحفظ جزء عمّ</td></tr>
+        <tr><td><strong>١٠ – ١٣</strong></td><td>التعليم الشرعي + الاستعداد للبلوغ</td><td>يعرف أحكام البلوغ ويُطبّقها</td></tr>
+        <tr><td><strong>١٣ – ١٦</strong></td><td>المصاحبة + الاستقلالية الموجّهة</td><td>يُقرّر بمسؤولية ويرجع إليك بثقة</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>ثانياً: الجدول اليومي (٣ – ٧ سنوات)</h2>
+    <div class="tw"><table>
+      <thead><tr><th>الوقت</th><th>النشاط</th></tr></thead>
+      <tbody>
+        <tr><td>الاستيقاظ</td><td>دعاء الاستيقاظ + قبلة الصباح</td></tr>
+        <tr><td>الإفطار</td><td>بسم الله + يمينه + لا يبادر + الحمد لله</td></tr>
+        <tr><td>الصباح</td><td>لعب حر خارجي + نشاط تعليمي</td></tr>
+        <tr><td>وقت القصة</td><td>قصة إسلامية ١٥ دقيقة — يومياً</td></tr>
+        <tr><td>الظهر</td><td>يسمع الأذان + يصلي معك أو يحاكيك</td></tr>
+        <tr><td>القيلولة</td><td>إلزامية حتى سن ٥</td></tr>
+        <tr><td>العصر</td><td>لعب خارجي — ساعة على الأقل</td></tr>
+        <tr><td>بعد المغرب</td><td>حفظ آية أو مراجعة سورة — ١٠ دقائق</td></tr>
+        <tr><td>وقت الأسرة</td><td>جلسة عائلية — قصة أو لعبة</td></tr>
+        <tr><td>النوم</td><td>دعاء النوم + آية الكرسي + المعوذتان</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>ثالثاً: البرنامج الأسبوعي</h2>
+    <div class="tw"><table>
+      <thead><tr><th>اليوم</th><th>النشاط المحوري</th></tr></thead>
+      <tbody>
+        <tr><td>السبت</td><td>قصة نبي + رسم عنها</td></tr>
+        <tr><td>الأحد</td><td>نشاط خير — صدقة أو زيارة أقارب</td></tr>
+        <tr><td>الاثنين</td><td>آية أو ذكر جديد + تكراره اليوم</td></tr>
+        <tr><td>الثلاثاء</td><td>لعب حر خارجي طويل</td></tr>
+        <tr><td>الأربعاء</td><td>نشاط إبداعي — رسم أو قص أو طين</td></tr>
+        <tr><td>الخميس</td><td>مراجعة الأسبوع + احتفاء بالتقدم</td></tr>
+        <tr><td>الجمعة</td><td>المسجد مع الأب + قصة الجمعة</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>رابعاً: بطاقة المتابعة الشهرية — اضغط للتأشير</h2>
+    <div class="tw"><table class="trkr">
+      <thead><tr><th>الهدف</th><th>أ١</th><th>أ٢</th><th>أ٣</th><th>أ٤</th></tr></thead>
+      <tbody>
+        <tr><td>بسم الله قبل الأكل</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td></tr>
+        <tr><td>الحمد لله بعد الأكل</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td></tr>
+        <tr><td>السلام عند الدخول</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td></tr>
+        <tr><td>يصلي مع الأب</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td></tr>
+        <tr><td>يسمع قصة يومياً</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td></tr>
+        <tr><td>يرتب لعبه</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td></tr>
+        <tr><td>يدعو قبل النوم</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td></tr>
+        <tr><td>حفظ أو راجع آية</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td></tr>
+        <tr><td>شكراً / عفواً تلقائياً</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td></tr>
+        <tr><td>جلسة عائلية يومية</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td><td onclick="tog(this)">☐</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>خامساً: أدعية الوالدين اليومية</h2>
+    <div class="tw"><table>
+      <thead><tr><th>الدعاء</th><th>التوقيت</th></tr></thead>
+      <tbody>
+        <tr><td>﴿رَبِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً﴾ [آل عمران:٣٨]</td><td>بعد كل صلاة</td></tr>
+        <tr><td>«اللهم اجعل [اسمه] صالحاً تقياً وبارك لنا فيه»</td><td>بعد كل صلاة بالاسم</td></tr>
+        <tr><td>﴿رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ﴾</td><td>في السجود</td></tr>
+        <tr><td>«أعوذ بكلمات الله التامة من كل شيطان وهامة»</td><td>عند نوم الطفل [البخاري]</td></tr>
+        <tr><td>«اللهم فقّهه في الدين» — كدعاء النبي ﷺ لابن عباس</td><td>عند بدء التعليم</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- CONCLUSION -->
+<div class="ch" id="conclusion">
+  <div class="ch-hd" data-n="✦"><div class="ch-lb">الخاتمة</div><div class="ch-ti">وصية الختام ومصادر المنهج</div></div>
+  <div class="ch-bd">
+    <div class="qt-box">
+      <div class="qt-tx">﴿رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا﴾</div>
+      <div class="qt-src">سورة الفرقان: ٧٤</div>
+    </div>
+
+    <h2>خمس وصايا للختام</h2>
+    <div class="step"><div class="sn">١</div><div class="sb"><strong>الصبر الطويل:</strong> التربية زرع وحصاد لاحق — لا نتيجة فورية</div></div>
+    <div class="step"><div class="sn">٢</div><div class="sb"><strong>الاستمرارية:</strong> «أحب الأعمال إلى الله أدومها» — القليل الدائم يفوق</div></div>
+    <div class="step"><div class="sn">٣</div><div class="sb"><strong>الدعاء أولاً:</strong> أقوى وسيلة وأكثرها إهمالاً — ادعُ بالاسم</div></div>
+    <div class="step"><div class="sn">٤</div><div class="sb"><strong>تربية نفسك:</strong> «وكان أبوهما صالحاً» — صلاحك بركة لأبنائك</div></div>
+    <div class="step"><div class="sn">٥</div><div class="sb"><strong>التوكل:</strong> بذرت البذرة ورعيتها — والله يُنبت ﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ﴾</div></div>
+
+    <hr>
+    <h2>المصادر</h2>
+    <ol>
+      <li><span class="stag">ابن القيم</span> تحفة المودود بأحكام المولود (ت٧٥١هـ) — تحقيق الأرناؤوط</li>
+      <li><span class="stag">علوان</span> تربية الأولاد في الإسلام — دار السلام، الطبعة ٢١</li>
+      <li><span class="stag">سويد</span> منهج التربية النبوية للطفل — دار ابن كثير</li>
+      <li><span class="stag">الغزالي</span> إحياء علوم الدين (ت٥٠٥هـ) — كتاب رياضة النفس</li>
+      <li><span class="stag">العودة</span> فقه التربية</li>
+      <li><span class="stag">رضوان</span> أولادنا من الجنة</li>
+      <li><span class="stag">الأحاديث</span> البخاري ومسلم وأبو داود والترمذي وأحمد</li>
+    </ol>
+
+    <div style="text-align:center;margin-top:28px;color:var(--green);font-size:17px;font-weight:700;line-height:2.2;">
+      اللهم اجعل ذريتنا ذرية صالحة<br>
+      واجعلنا لهم قدوة حسنة في القول والعمل<br>
+      وبلّغنا وإياهم الجنة بلا حساب
+    </div>
+    <div style="text-align:center;margin-top:14px;color:var(--gold);font-size:22px;">✦ ✦ ✦</div>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="ft-d">اللهم اجعل ذريتنا ذرية صالحة</div>
+  <div>المنهج التربوي الإسلامي الشامل — من الولادة حتى السابعة</div>
+  <div style="margin-top:8px;color:#E8C97A;font-size:18px;">✦ ✦ ✦</div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(
+  es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); }),
+  { threshold: 0.06 }
+);
+document.querySelectorAll('.ch').forEach(c => obs.observe(c));
+
+function tog(el) {
+  const isChecked = el.textContent === '✓';
+  el.textContent = isChecked ? '☐' : '✓';
+  el.classList.toggle('ck', !isChecked);
+}
+
+function printDoc() {
+  // Make all chapters visible before printing
+  document.querySelectorAll('.ch').forEach(ch => ch.classList.add('vis'));
+  // Small delay to let transitions finish
+  setTimeout(() => window.print(), 150);
+}
+</script>
+</body>
+</html>
